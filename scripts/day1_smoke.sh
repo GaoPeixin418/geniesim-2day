@@ -21,39 +21,43 @@ cmd_up() {
   echo "[-] 等待超时，看 $LOG 与 geniesim docker6.2 logs"; return 1
 }
 
+# 容器内 geniesim 的绝对路径（docker exec 默认 root 登录，PATH 不含此目录）
+CCLI=/home/isaac-sim/.local/bin/geniesim
+
 cmd_prep() {
-  # 容器内一次性工作区准备（colcon build，可能 10–30 分钟）
-  docker exec geniesim4 bash -lc '
-    cd /workspace
-    export SIM_REPO_ROOT=$PWD
-    export SIM_ASSETS=/geniesim_assets
-    export GENIESIM_ASSETS_PATH=$SIM_ASSETS
+  # 一次性工作区准备（colcon build，可能 10–30 分钟）
+  # 架构事实：ros/benchmark 是「容器内命令」——ROS Jazzy 只在容器里有；
+  # 容器内 CLI 在 $CCLI（docker exec 默认 root 登录，PATH 不含 ~/.local/bin）。
+  # colcon 输出在 install/（ROS 2 约定），不是 devel/（那是 ROS 1 catkin）。
+  docker exec geniesim4 bash -lc "
     source /opt/ros/jazzy/setup.bash
-    geniesim ros build dev 2>&1 | tail -5
-    source devel/setup.bash
-    geniesim status
-  ' 2>&1 | tee "$LOG/container_prep.log"
+    cd /workspace
+    $CCLI ros build dev
+  " 2>&1 | tee "$LOG/container_prep.log"
 }
 
 cmd_fake() {
-  # 假推理服务：回显当前关节角，机器人静止，但跑通 websocket/msgpack/评分全链路
+  # 假推理服务：回显当前关节角，机器人静止，但跑通 websocket/msgpack/评分全链路。
+  # 容器是 host 网络模式，容器内监听 0.0.0.0:8999 即宿主 127.0.0.1:8999。
   docker exec -d geniesim4 bash -lc \
     'python3 /workspace/scripts/fake_infer_server.py --listen 0.0.0.0:8999 > /tmp/fake_infer.log 2>&1'
   sleep 3
-  docker exec geniesim4 bash -lc \
-    'geniesim benchmark check-inference --infer-host=127.0.0.1:8999'
+  docker exec geniesim4 bash -lc "
+    $CCLI benchmark check-inference --infer-host=127.0.0.1:8999
+  "
 }
 
 cmd_run() {
   # 单任务冒烟：1 个 episode，不开录像
-  docker exec geniesim4 bash -lc '
+  docker exec geniesim4 bash -lc "
+    source /opt/ros/jazzy/setup.bash
+    source /workspace/devel/setup.bash
     cd /workspace
-    source /opt/ros/jazzy/setup.bash; source devel/setup.bash
-    geniesim benchmark run g2op_if_pick_block_color --infer-host=127.0.0.1:8999 \
+    $CCLI benchmark run g2op_if_pick_block_color --infer-host=127.0.0.1:8999 \
       --benchmark.num_episode=1 --benchmark.record=false --app.headless=true
-  ' 2>&1 | tee "$LOG/smoke_run.log"
-  echo "[*] 结果文件："; docker exec geniesim4 bash -lc \
-    'find /workspace/output -name "result*.json" -o -name "statistics*.json" 2>/dev/null | head'
+  " 2>&1 | tee "$LOG/smoke_run.log"
+  echo "[*] 结果文件："
+  find /data/genie_sim/output -name "result*.json" -o -name "statistics*.json" 2>/dev/null | head
 }
 
 case "${1:-all}" in

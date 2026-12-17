@@ -88,6 +88,20 @@
 - **真凶**：docker.io 包的 BuildKit 使用系统 containerd 的存储（默认 /var/lib/containerd，在根盘上），Isaac Sim 基底层解开要 21G+，根盘总共只剩 15G。
 - **可复用规律**：`containerd config default > /etc/containerd/config.toml` 后把 `root` 改到数据盘并重启 containerd+docker；进一步在 daemon.json 开 `\"features\": {\"containerd-snapshotter\": true}` 让 docker 与 buildkit 共享同一份存储，镜像不存两份（省 25G+）。另外注意 `/etc/containerd` 目录默认不存在，重定向写 config 前要先 mkdir。
 
+### P1-1 首次冒烟：物理初始化 120s 超时（冷启动 warmup 未完成）
+- **现象**：`benchmark run` 场景加载成功、`evaluate_ret_00.json` 已生成，但 2 分 40 秒后 `run_on_render_loop timed out after 120s for APICore._collect_init_physics: retired_before_start`，episode 中止、结果文件被清理。
+- **排查顺序**：评测日志逐行看时间线 → 发现 `[Physics Callback] 0.02 Hz`（应为 30Hz），1 分钟后才爬到 1.08 Hz → fake server 日志确认**评测期间一次都没被调用**（唯一连接是 check-inference 探活）→ 说明卡在物理 warmup，不是推理协议问题。
+- **真凶**：首次运行的冷启动——PhysX 对场景网格做 cooking（日志可见多个 `GPU-compatible convex hull could not be built, fall back to CPU`）、RTX shader 编译，物理步进只有 0.02~1 Hz，120 秒超时太短。cooking/shader 缓存落在持久卷（`geniesim4-isaacsim-kit-cache`、computecache），第二次运行直接复用。
+- **修复**：直接重跑（缓存复用）。
+- **可复用规律**：Isaac Sim 系首次跑新场景**必然慢一个数量级**，任何超时类报错先看 Physics Callback 频率；超时错误先重试一次再深挖，第二次能过就是 warmup 问题不是配置问题。
+
+### P0-13 ros/benchmark 是容器内命令，且容器内 CLI 不在默认 PATH
+- **现象**：宿主跑 `geniesim ros build dev` 报 `ROS is not sourced and no ROS install was found under /opt/ros`；改用 `docker exec geniesim4 bash -lc 'geniesim ...'` 又报 `geniesim: command not found`。
+- **排查顺序**：宿主报错说明 CLI 的 ros 子命令是**本地执行**而非转发容器 → 容器内 `which geniesim` 找不到 → `find /home -name geniesim` 定位到 `/home/isaac-sim/.local/bin/geniesim` → `docker inspect` 确认 `/data/genie_sim → /workspace`、`/data/assets → /geniesim_assets` 挂载关系。
+- **真凶**：① ros/benchmark 子命令需要 ROS 环境，ROS 只在容器里，所以必须在容器内执行；② 容器内 CLI 装在 isaac-sim 用户的 `~/.local/bin`，而 `docker exec` 默认以 root 登录，PATH 不含该目录；③ colcon（ROS 2）输出目录是 `install/`，之前脚本写的 `devel/setup.bash` 是 ROS 1 catkin 的约定。
+- **修复**：`docker exec geniesim4 bash -lc 'source /opt/ros/jazzy/setup.bash; cd /workspace; /home/isaac-sim/.local/bin/geniesim ros build dev'`。
+- **可复用规律**：CLI 工具「宿主侧命令」与「容器侧命令」可能同名不同位置，先 `docker inspect` 看挂载、`find` 找可执行文件，再决定在哪一侧执行；写 ROS 2 脚本时 setup 路径一律 `install/setup.bash`。
+
 ### P0-12 以 root 跑 CLI，容器 entrypoint groupmod 撞 GID 0 直接退出
 - **现象**：`geniesim docker6.2 up --headless` 后等 `GENIESIM_READY` 超时；`docker ps -a` 显示 `Exited (4)`，`docker logs` 停在 `remapping isaac-sim 1234:1234 → 0:0` + `groupmod: GID '0' already exists`。
 - **排查顺序**：`docker ps -a`（Exited 而非 Running，等待永远不会成功）→ `docker logs geniesim4`（entrypoint 死在 remap 阶段）→ CLI 源码 `commands/docker.py:637`（`os.getuid()` 直接透传）→ 镜像内 entrypoint.sh（设计意图：把容器内 isaac-sim 用户 remap 成宿主用户，保证 bind-mount 文件属主一致）。
