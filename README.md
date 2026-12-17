@@ -2,8 +2,39 @@
 
 基于智元 [Genie Sim 3.0](https://github.com/AgibotTech/genie_sim) 开源栈，搭建「Benchmark 自动评测 → 扰动消融 → 后训练接口」的可复现实验链路。
 
-> **当前状态：环境准备阶段。** 仓库内已有分阶段初始化脚本与结果分析工具；**尚未产生任何评测分数**。
+> **当前状态：Day 1（2026-12-17）环境全链路打通，冒烟评测进行到容器启动成功。尚未产生任何评测分数。**
 > 所有量化结果会在 `experiments/` 下补齐，并标注真实运行条件。未完成的内容不会写进简历。
+
+## Day 1 实测进度（2026-12-17，闪电算力 RTX 4090/24G Ubuntu 22.04，driver 580.119.02）
+
+| 阶段 | 状态 | 说明 |
+|---|---|---|
+| 驱动 / Docker / toolkit / buildx | ✅ | driver 580.119.02 满足 Isaac Sim 6.2（≥580）；docker 29.1.3，containerd 共享存储（省一份镜像空间） |
+| 主仓 + 子模块 + CLI 3.6.0 | ✅ | `/data/genie_sim` |
+| g2op_if 资产 | ✅ | 6.5GB / 1137 文件（选择性下载，非全量），`geniesim_assets` 4.0.0 已装 |
+| geniesim4 镜像 | ✅ | 本地构建成功，48.1GB，Python 3.12.3（Docker Hub 被 CDN reset，改走 NGC daocloud 基底 + 阿里云 apt/pip 源，见 PITFALLS P0-6/P0-11） |
+| 容器启动 | ✅ | 以非 root `gpu` 用户启动，`GENIESIM_READY` 24 秒（root 起容器会触发 entrypoint remap 冲突，见 P0-12） |
+| peer 包 benchmark / ros | ⏳ | 关机前发现缺 `geniesim_benchmark`、`geniesim_ros`，安装被自动关机打断 |
+| colcon 构建 / fake server / 冒烟 | ⏳ | Day 2 续跑 |
+
+**Day 2 恢复步骤**（所有状态在 /data 持久盘，开机 10 分钟内续跑）：
+
+```bash
+# 1. 开机后（fstab 已配置 /data 自动挂载），启动容器服务
+sudo systemctl start containerd docker
+
+# 2. 补齐两个 peer 包（关机前被打断的一步）
+python3 -m pip install -e /data/genie_sim/source/geniesim_benchmark
+python3 -m pip install -e /data/genie_sim/source/geniesim_ros
+
+# 3. 重启容器（镜像在本地，容器需重建；以 gpu 用户执行）
+su - gpu -c 'cd /data/genie_sim && bash /data/day1_smoke.sh up'
+
+# 4. 依次续跑：colcon 构建 → fake 推理服务 → 单任务冒烟
+su - gpu -c 'cd /data/genie_sim && bash /data/day1_smoke.sh prep'
+su - gpu -c 'cd /data/genie_sim && bash /data/day1_smoke.sh fake'
+su - gpu -c 'cd /data/genie_sim && bash /data/day1_smoke.sh run'
+```
 
 ## 为什么做这个
 
