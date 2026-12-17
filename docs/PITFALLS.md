@@ -81,3 +81,15 @@
 - **现象**：`docker pull registry.agibot.com/genie-sim/geniesim4:latest` 报 `dial tcp 10.1.64.3:443: i/o timeout`。
 - **真凶**：该域名解析到 10.x 私网 IP，是智元内部 registry，公网不可达；README 里的 tag 只是约定名称，不是可用源。
 - **可复用规律**：看到 `registry.agibot.com` 的镜像名不要尝试直连，它只是本地 tag 约定；实际获取路径只有 Docker Hub 预构建或本地 build。
+
+### P0-9 BuildKit 的存储不在 docker data-root，构建把根盘写爆
+- **现象**：docker daemon 已设 `data-root=/data/docker`，构建仍在 `…/isaac-sim/exts/…/libllvmlite.so: no space left on device` 处失败，路径是 `/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/...`。
+- **排查顺序**：df 发现根盘 15G 空闲而 /data 很空 → 失败路径在 /var/lib/containerd 下 → 确认 buildx 走 buildkit，存储归 containerd 管，与 docker 的 data-root 是两套。
+- **真凶**：docker.io 包的 BuildKit 使用系统 containerd 的存储（默认 /var/lib/containerd，在根盘上），Isaac Sim 基底层解开要 21G+，根盘总共只剩 15G。
+- **可复用规律**：`containerd config default > /etc/containerd/config.toml` 后把 `root` 改到数据盘并重启 containerd+docker；进一步在 daemon.json 开 `\"features\": {\"containerd-snapshotter\": true}` 让 docker 与 buildkit 共享同一份存储，镜像不存两份（省 25G+）。另外注意 `/etc/containerd` 目录默认不存在，重定向写 config 前要先 mkdir。
+
+### P0-10 平台扩容数据盘触发实例重启，且盘不一定自动挂载
+- **现象**：控制台扩容数据盘后 SSH 直接断连；重连发现 `up 1 min`（被重启了），`lsblk` 有 150G 的 vdb 但 `df /data` 显示的是根盘 vda3——数据盘没挂上。
+- **排查顺序**：uptime 确认重启 → lsblk 确认 vdb 存在且有数据 → 手动 mount 验证内容完好 → resize2fs 扩容文件系统。
+- **真凶**：平台扩容 = 更换/扩大底层块设备，需要重启生效；重启后 fstab 里没有 /data 条目（平台镜像不带），盘不会自动挂载。
+- **可复用规律**：① 扩容前预期会重启，先把跑着的任务停稳；② 重启后第一件事 `lsblk` + `df` 核对挂载，没挂就 `mount /dev/vdb /data`；③ 立刻写 fstab（用 UUID）；④ `resize2fs` 扩文件系统（本例平台侧已代做）。
