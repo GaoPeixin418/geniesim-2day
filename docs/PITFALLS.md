@@ -88,6 +88,13 @@
 - **真凶**：docker.io 包的 BuildKit 使用系统 containerd 的存储（默认 /var/lib/containerd，在根盘上），Isaac Sim 基底层解开要 21G+，根盘总共只剩 15G。
 - **可复用规律**：`containerd config default > /etc/containerd/config.toml` 后把 `root` 改到数据盘并重启 containerd+docker；进一步在 daemon.json 开 `\"features\": {\"containerd-snapshotter\": true}` 让 docker 与 buildkit 共享同一份存储，镜像不存两份（省 25G+）。另外注意 `/etc/containerd` 目录默认不存在，重定向写 config 前要先 mkdir。
 
+### P0-12 以 root 跑 CLI，容器 entrypoint groupmod 撞 GID 0 直接退出
+- **现象**：`geniesim docker6.2 up --headless` 后等 `GENIESIM_READY` 超时；`docker ps -a` 显示 `Exited (4)`，`docker logs` 停在 `remapping isaac-sim 1234:1234 → 0:0` + `groupmod: GID '0' already exists`。
+- **排查顺序**：`docker ps -a`（Exited 而非 Running，等待永远不会成功）→ `docker logs geniesim4`（entrypoint 死在 remap 阶段）→ CLI 源码 `commands/docker.py:637`（`os.getuid()` 直接透传）→ 镜像内 entrypoint.sh（设计意图：把容器内 isaac-sim 用户 remap 成宿主用户，保证 bind-mount 文件属主一致）。
+- **真凶**：CLI 把宿主 UID/GID 传给 entrypoint 做用户重映射，root 的 0:0 与容器内已有 root 组冲突；entrypoint 带 `set -e`，groupmod 失败即退出。官方流程假设宿主是非 root 用户。
+- **修复**：复用云实例预置的 `gpu` 用户（1000:1000）加 docker 组，`chown -R gpu:gpu` 仓库/资产/日志目录，改用 `su - gpu -c '...'` 跑 CLI。
+- **可复用规律**：带「用户 remap」设计的基础设施镜像（NVIDIA Isaac Sim 系列普遍如此）**不要用 root 起容器**；云上自动化习惯性用 root 是最大差异点，起容器前先确认 entrypoint 是否有 remap 逻辑。
+
 ### P0-11 清华 tuna 源对云机房 IP 返回 403
 - **现象**：`--china` 预设的 `APT_MIRROR=https://mirrors.tuna.tsinghua.edu.cn/ubuntu` 在装第 317 个 deb 时 `403 Forbidden [IP: 101.6.15.130]`，整个 apt 步骤 exit 100。
 - **真凶**：tuna 对数据中心 IP 段有反爬/限流策略，云实例拉几百个 deb 易触发；403 不是网络抖动，重试无效。
