@@ -1,0 +1,18 @@
+tmp/
+logs/
+output/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# 大体积交付物默认忽略，显式放行 experiments/ 下的结果
+*.mp4
+!experiments/videos/*.mp4
+*.npz
+!experiments/eval_out/*.npz
+*.pt
+!experiments/checkpoints/*.pt
+
+# 仿真运行产生的大目录，单独忽略，不整体忽略 experiments/
+experiments/raw_rosbags/
