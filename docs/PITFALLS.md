@@ -65,3 +65,19 @@
 - **现象**：旧教程的 `./scripts/download_checkpoint.sh select_color` 不存在，`scripts/` 下只有 `fake_infer_server.py`。
 - **真凶**：v3.6 把评测流程改为 `geniesim benchmark run <TASK> --infer-host=...`，推理端要自己在 8999 端口起 policy server（websocket + msgpack）；冒烟可用 `scripts/fake_infer_server.py`（回显当前关节角，机器人静止但跑通全链路）。
 - **可复用规律**：任何教程里的脚本路径先在仓库 `ls` 验证；命令以 `geniesim --help` 和 `source/geniesim_benchmark/benchmark_test_docs.md` 为准。
+
+### P0-6 镜像加速器只代理 manifest，blob 回源被 GFW reset
+- **现象**：`docker pull yonhdee/genie_sim:geniesim4` 配了三个加速器（daocloud/1ms/hub.rat.dev）仍反复 `failed to copy: read tcp ...->104.x/141.x/172.x:443: connection reset by peer`；4 次重试 1.5h，`docker system df` 只有 350MB，几乎没攒下缓存。
+- **排查顺序**：tail 拉取日志看失败目标 IP → 104.17.x/141.101.x/172.66.x 全是 Cloudflare（Docker Hub 官方 CDN）→ 说明加速器只回答了 manifest，blob 下载被重定向回源站 → 国内直连 Cloudflare 大文件传输被 reset。
+- **真凶**：免费镜像加速器对 docker.io 的代理是「manifest 代理 + blob 回源」，小镜像能过，>10GB 的大 layer 必断；且失败后部分 layer 缓存不保留，重试近乎从头开始。
+- **可复用规律**：国内拉大镜像，先看有没有「非 docker.io 的官方源」。本例换道成功：镜像基底是 `nvcr.io/nvidia/isaac-sim:6.2.0.1`（NVIDIA NGC），走 daocloud 的 NGC 代理 `nvcr.m.daocloud.io/nvidia` + 本地构建（`geniesim docker6.2 build --china`，apt/pip 自动切清华源），实测 10.53GB 基底 layer 满速稳定下载，一次不断。
+
+### P0-7 docker.io 包不带 buildx，`docker build` 直接报错
+- **现象**：`geniesim docker6.2 build --china` 秒挂：`BuildKit is enabled but the buildx component is missing or broken`。
+- **真凶**：Ubuntu 22.04 的 docker.io 29.x 默认启用 BuildKit 但不附带 buildx 插件（docker-ce 才捆绑）。
+- **可复用规律**：`apt-get install -y docker-buildx`（0.20.1）即可；或临时 `DOCKER_BUILDKIT=0` 用 legacy builder 兜底。
+
+### P0-8 registry.agibot.com 是内网地址
+- **现象**：`docker pull registry.agibot.com/genie-sim/geniesim4:latest` 报 `dial tcp 10.1.64.3:443: i/o timeout`。
+- **真凶**：该域名解析到 10.x 私网 IP，是智元内部 registry，公网不可达；README 里的 tag 只是约定名称，不是可用源。
+- **可复用规律**：看到 `registry.agibot.com` 的镜像名不要尝试直连，它只是本地 tag 约定；实际获取路径只有 Docker Hub 预构建或本地 build。
