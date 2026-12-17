@@ -1,0 +1,15 @@
+suite,file,metric,value,status
+day1_smoke_fake_policy,evaluate_ret_00.json,instruction::Right arm picks up red block on the table,0.0,ok
+day1_smoke_fake_policy,evaluate_ret_00.json,instruction::Left arm picks up yellow block on the table,0.0,ok
+day1_smoke_fake_policy,evaluate_ret_00.json,instruction::Right arm picks up blue block on the table,0.0,ok
+day1_smoke_fake_policy,evaluate_ret_00.json,instruction::Left arm picks up green block on the table,0.0,ok
+day1_smoke_fake_policy,evaluate_ret_00.json,instruction::Right arm picks up purple block on the table,0.0,ok
+day1_smoke_fake_policy,evaluate_ret_00.json,instruction::Left arm picks up red block on the table,0.0,ok
+day1_smoke_fake_policy,evaluate_ret_00.json,instruction::Right arm picks up green block on the table,0.0,ok
+day1_smoke_fake_policy,evaluate_ret_00.json,instruction::Left arm picks up purple block on the table,0.0,ok
+day1_smoke_fake_policy,evaluate_ret_00.json,instruction::Left arm picks up blue block on the table,0.0,ok
+day1_smoke_fake_policy,evaluate_ret_00.json,instruction::Right arm picks up yellow block on the table,0.0,ok
+day1_smoke_fake_policy,evaluate_ret_00.json,step::Follow,0.0,ok
+day1_smoke_fake_policy,evaluate_ret_00.json,step::PickUpOnGripper,0.0,ok
+day1_smoke_fake_policy,evaluate_ret_00.json,task_average,0.0,ok
+day1_smoke_fake_policy,evaluate_ret_00.json,episode_counts,,attempted=100 completed=0 failed=100

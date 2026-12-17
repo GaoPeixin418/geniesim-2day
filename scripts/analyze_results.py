@@ -62,21 +62,70 @@ def extract_scores(payload: dict) -> dict:
 
 
 def collect(root: Path, label: str):
-    """Return rows for every result.json / statistics.json under root."""
+    """Return rows for evaluation outputs under root.
+
+    Supports two schemas:
+    - v3.6 real outputs ``evaluate_ret_XX.json``: top-level ``details`` /
+      ``statistics`` / ``checkpoint``. statistics.scores maps instruction ->
+      list of episode scores; statistics.average is the task mean;
+      statistics.weighted_step_scores holds per-step scores (Follow, PickUp...).
+    - Legacy ``result.json`` / ``statistics.json`` with flat score-like fields.
+    """
     rows = []
-    files = sorted(root.rglob("result.json")) + sorted(root.rglob("statistics.json"))
+    files = (sorted(root.rglob("evaluate_ret_*.json"))
+             + sorted(root.rglob("result.json"))
+             + sorted(root.rglob("statistics.json")))
     for path in files:
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError) as exc:
             rows.append({"suite": label, "file": str(path), "status": f"unreadable: {exc}"})
             continue
-        scores = extract_scores(payload)
-        # Relative path keeps the record readable and independent of machine paths.
         try:
             rel = str(path.relative_to(root))
         except ValueError:
             rel = str(path)
+
+        stats = payload.get("statistics") if isinstance(payload, dict) else None
+        if isinstance(stats, dict) and "scores" in stats:
+            # v3.6 schema: one row per instruction variant + step-level rows.
+            scores = stats.get("scores") or {}
+            for instr, vals in scores.items():
+                vals = [v for v in vals if isinstance(v, (int, float))]
+                if not vals:
+                    continue
+                rows.append({
+                    "suite": label, "file": rel,
+                    "metric": f"instruction::{instr}",
+                    "value": round(sum(vals) / len(vals), 4), "status": "ok",
+                })
+            for step in stats.get("weighted_step_scores") or []:
+                name = step.get("name", "?")
+                val = step.get("score")
+                if isinstance(val, (int, float)):
+                    rows.append({
+                        "suite": label, "file": rel,
+                        "metric": f"step::{name}",
+                        "value": round(float(val), 4), "status": "ok",
+                    })
+            avg = stats.get("average")
+            if isinstance(avg, (int, float)):
+                rows.append({
+                    "suite": label, "file": rel, "metric": "task_average",
+                    "value": round(float(avg), 4), "status": "ok",
+                })
+            counts = stats.get("episode_counts") or {}
+            if counts:
+                rows.append({
+                    "suite": label, "file": rel, "metric": "episode_counts",
+                    "value": "", "status": f"attempted={counts.get('attempted')} "
+                                           f"completed={counts.get('completed')} "
+                                           f"failed={counts.get('failed')}",
+                })
+            continue
+
+        # Legacy flat schema fallback.
+        scores = extract_scores(payload)
         if not scores:
             rows.append({"suite": label, "file": rel, "status": "no score-like field"})
             continue
@@ -100,25 +149,43 @@ def write_csv(rows, out: Path):
 
 
 def write_markdown(rows, out: Path):
-    ok = [r for r in rows if r.get("status") == "ok"]
+    ok = [r for r in rows if r.get("status") == "ok" and isinstance(r.get("value"), (int, float))]
+    info = [r for r in rows if r.get("metric") == "episode_counts"]
     suites = sorted({r["suite"] for r in ok})
-    metrics = sorted({r.get("metric", "") for r in ok})
     lines = [
         "# Benchmark 消融结果", "",
         "> 由 `scripts/analyze_results.py` 自动生成；数值来源见 ablation.csv 的 file 列。", "",
     ]
     if not ok:
-        lines += ["尚无可用数值。先跑 `bash scripts/init_cloud.sh batch`，再重新生成。", ""]
+        lines += ["尚无可用数值。先跑评测，再重新生成。", ""]
     else:
-        lines += ["| suite | metric | mean | n |", "|---|---|---|---|"]
         for suite in suites:
-            for metric in metrics:
-                vals = [r["value"] for r in ok if r["suite"] == suite and r.get("metric") == metric]
-                if vals:
-                    mean = sum(vals) / len(vals)
-                    lines.append(f"| {suite} | {metric} | {mean:.4f} | {len(vals)} |")
-        lines += ["", "**注意**：先核对 CSV 中的 metric 列，确认哪一个是真正的任务成功率，再引用均值。", ""]
-    bad = [r for r in rows if r.get("status") != "ok"]
+            suite_rows = [r for r in ok if r["suite"] == suite]
+            lines += [f"## {suite}", ""]
+            avg_rows = [r for r in suite_rows if r["metric"] == "task_average"]
+            if avg_rows:
+                mean = sum(r["value"] for r in avg_rows) / len(avg_rows)
+                lines += [f"**任务均分（task_average）：{mean:.4f}**（n={len(avg_rows)} 文件）", ""]
+            step_rows = [r for r in suite_rows if r["metric"].startswith("step::")]
+            if step_rows:
+                lines += ["### 分步得分（定位策略短板）", "", "| step | mean | n |", "|---|---|---|"]
+                steps = sorted({r["metric"] for r in step_rows})
+                for step in steps:
+                    vals = [r["value"] for r in step_rows if r["metric"] == step]
+                    lines.append(f"| {step[6:]} | {sum(vals)/len(vals):.4f} | {len(vals)} |")
+                lines.append("")
+            instr_rows = [r for r in suite_rows if r["metric"].startswith("instruction::")]
+            if instr_rows:
+                lines += ["### 按指令变体", "", "| instruction | mean score |", "|---|---|"]
+                for r in sorted(instr_rows, key=lambda x: x["value"]):
+                    lines.append(f"| {r['metric'][13:]} | {r['value']:.4f} |")
+                lines.append("")
+    if info:
+        lines += ["## Episode 统计", "", "| suite | file | 统计 |", "|---|---|---|"]
+        for r in info:
+            lines.append(f"| {r['suite']} | {r['file']} | {r['status']} |")
+        lines.append("")
+    bad = [r for r in rows if r.get("status") not in ("ok",) and r.get("metric") != "episode_counts"]
     if bad:
         lines += ["## 未能解析的文件", "", "| suite | file | 原因 |", "|---|---|---|"]
         for r in bad:
