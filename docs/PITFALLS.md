@@ -88,6 +88,11 @@
 - **真凶**：docker.io 包的 BuildKit 使用系统 containerd 的存储（默认 /var/lib/containerd，在根盘上），Isaac Sim 基底层解开要 21G+，根盘总共只剩 15G。
 - **可复用规律**：`containerd config default > /etc/containerd/config.toml` 后把 `root` 改到数据盘并重启 containerd+docker；进一步在 daemon.json 开 `\"features\": {\"containerd-snapshotter\": true}` 让 docker 与 buildkit 共享同一份存储，镜像不存两份（省 25G+）。另外注意 `/etc/containerd` 目录默认不存在，重定向写 config 前要先 mkdir。
 
+### P0-11 清华 tuna 源对云机房 IP 返回 403
+- **现象**：`--china` 预设的 `APT_MIRROR=https://mirrors.tuna.tsinghua.edu.cn/ubuntu` 在装第 317 个 deb 时 `403 Forbidden [IP: 101.6.15.130]`，整个 apt 步骤 exit 100。
+- **真凶**：tuna 对数据中心 IP 段有反爬/限流策略，云实例拉几百个 deb 易触发；403 不是网络抖动，重试无效。
+- **可复用规律**：云机房环境构建优先用商业云镜像站（`mirrors.aliyun.com`），它对机房 IP 友好；tuna/ustc 这类教育网镜像留给校园网/家庭宽带。CLI 预设不合适时，直接手动 `docker build --build-arg APT_MIRROR=... PIP_INDEX_URL=...` 覆盖（CLI 日志里会打印它实际执行的完整命令，照抄改参数即可）。
+
 ### P0-10 平台扩容数据盘触发实例重启，且盘不一定自动挂载
 - **现象**：控制台扩容数据盘后 SSH 直接断连；重连发现 `up 1 min`（被重启了），`lsblk` 有 150G 的 vdb 但 `df /data` 显示的是根盘 vda3——数据盘没挂上。
 - **排查顺序**：uptime 确认重启 → lsblk 确认 vdb 存在且有数据 → 手动 mount 验证内容完好 → resize2fs 扩容文件系统。
