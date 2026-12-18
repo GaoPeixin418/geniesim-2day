@@ -107,6 +107,12 @@ python scripts/analyze_results.py --roots /path/to/output/benchmark/if /path/to/
 | **`docs/TECHNICAL_REPORT.md`** | **完整技术报告**：系统栈、评测闭环方法论、实验设计与可比性、三组结果、核心诊断、贡献边界与 paper-worthy 缺口、局限/威胁效度、数据来源追溯、后续优先级 |
 | **`docs/RESUME_BULLETS.md`** | 四种篇幅/风格的简历段落（一行 / 精简 / 完整 / 英文）、诚实红线对照表、面试追问与回答要点 |
 | `docs/PITFALLS.md` | 18 条踩坑记录，按「现象 → 排查 → 真凶 → 可复用规律」，含错误结论的更正 |
+| `scripts/day3_capture_visuals.sh` + `build_visual_gallery.py` | **补拍真实运行画面**：`--benchmark.record=true` 跑 1 episode，精选 ≤12 张真实渲染帧 + 同批日志，生成 `experiments/visuals/gallery.html` |
+
+> **视觉证据缺口（如实标注）**：Day1/Day2 全部评测用 `--benchmark.record=false` + headless，
+> 因此当前交付物**只有数据图表、没有真实运行截图**。这是当时省时间/显存的取舍，
+> 不用生成图或示意图冒充。开机后按 `docs/TECHNICAL_REPORT.md` §9 的补拍流程三步即可拿到真实帧。
+> 所有数字与结论均来自评测数据本身，不依赖画面。
 
 ## 目录结构
 

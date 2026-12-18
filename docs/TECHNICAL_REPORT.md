@@ -249,6 +249,11 @@ v3.6 栈跑起来」的真实工程问题，对实习岗位是直接能力证明
   需开机后回填并用 `analyze_results.py` 复核。已在 `experiments/day2_robust_ablation/README.md`
   明确标注来源与待回填项。
 - **未跑完的维度**：backgen 无结果，消融表为 4/5 维，结论不受影响但不声称「五维完整」。
+- **视觉证据缺口（重要）**：Day1/Day2 全部评测用 `--benchmark.record=false` + `--app.headless=true`
+  （省时间与显存的取舍），因此**本项目当前没有任何真实渲染画面**：本地、`/data` 日志、
+  `evaluate_ret_*.json` 均无图像字段。所有图表都是对评测数据的可视化，不是运行截图。
+  **不得用生成图或示意图冒充真实运行记录**。补齐方式见 §9 补拍流程，产物放入
+  `experiments/visuals/`（精选帧 + `gallery.html` + 同批日志），并在面试中与日志一并展示。
 
 ---
 
@@ -271,6 +276,22 @@ python scripts/analyze_results.py --roots experiments/day2_real_policy_pi05 \
 推理服务参数（复用要点）：
 `uv run python scripts/serve_policy.py --env PI05_GENIE_SIM_INSTRUCTION_AND_ROBUST --port 8999`，
 `XLA_PYTHON_CLIENT_MEM_FRACTION=0.4`，模型加载 ~4min，显存 6.8GB，单推 ~100ms。
+
+**补拍真实运行画面**（面试展示用，探测式，开机后三步）：
+
+```bash
+bash /data/day2_recover.sh             # 1. 起环境（幂等）
+bash /data/day3_capture_visuals.sh     # 2. record=true 跑 1 episode，找新增帧并打包 /data/visuals.tar.gz
+# 3. 拉回本地并生成画廊：
+#    python scripts/remote_exec.py pull /data/visuals.tar.gz experiments/visuals.tar.gz
+#    tar -xzf experiments/visuals.tar.gz -C experiments/
+python scripts/build_visual_gallery.py --src experiments/visuals
+```
+
+`day3_capture_visuals.sh` 不假设产物路径/格式：跑完用 `find` 比对评测前后的媒体文件，
+把新增帧等间隔精选 ≤12 张打包，并附同批 `run.log` / `check_inference.log` / 评分 JSON 作为证据。
+若 headless 下 `record=true` 不落盘，脚本会打印日志中的 record/render/video 线索与全盘最近媒体文件，
+据此改用 Isaac Sim viewport 抓帧。**该流程尚未实测，开机前不声称已拿到画面。**
 
 分阶段初始化脚本 `scripts/init_cloud.sh` 支持 `check / clone / assets / build / up / smoke /
 batch / stat`；`scripts/remote_exec.py` 提供 SSH 的 `run / push / pull`，密码经环境变量
