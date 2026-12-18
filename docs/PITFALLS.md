@@ -88,6 +88,12 @@
 - **真凶**：docker.io 包的 BuildKit 使用系统 containerd 的存储（默认 /var/lib/containerd，在根盘上），Isaac Sim 基底层解开要 21G+，根盘总共只剩 15G。
 - **可复用规律**：`containerd config default > /etc/containerd/config.toml` 后把 `root` 改到数据盘并重启 containerd+docker；进一步在 daemon.json 开 `\"features\": {\"containerd-snapshotter\": true}` 让 docker 与 buildkit 共享同一份存储，镜像不存两份（省 25G+）。另外注意 `/etc/containerd` 目录默认不存在，重定向写 config 前要先 mkdir。
 
+### P1-2 modelscope 拉高 typing_extensions，击穿 geniesim_ros 版本约束
+- **现象**：`pip install modelscope` 后跑下载脚本报 `modelscope not found`，同时 pip 警告 `geniesim-ros 3.6.0 requires typing_extensions<=4.12.2, but you have 4.16.0`。
+- **真凶**：modelscope 依赖链把 typing_extensions 升到 4.16.0，与 geniesim_ros 的 `<=4.12.2` 上限冲突；且 root 装包后 gpu 用户的 PATH 解析顺序问题导致 CLI 不可见。
+- **修复**：root 系统级 `pip install modelscope` 后立即 `pip install 'typing_extensions==4.12.2'` 钉回，验证 `import geniesim_ros, geniesim_benchmark` 通过。
+- **可复用规律**：**同一宿主 Python 环境混装「仿真栈 + 数据栈」时，每次 pip install 后必须回读一次被升降级的共享包**（pip 输出里的 WARNING 行），特别是 typing_extensions / pydantic / numpy 这类底层包；钉版本比事后排查便宜得多。
+
 ### P1-1 首次冒烟：物理初始化 120s 超时（冷启动 warmup 未完成）
 - **现象**：`benchmark run` 场景加载成功、`evaluate_ret_00.json` 已生成，但 2 分 40 秒后 `run_on_render_loop timed out after 120s for APICore._collect_init_physics: retired_before_start`，episode 中止、结果文件被清理。
 - **排查顺序**：评测日志逐行看时间线 → 发现 `[Physics Callback] 0.02 Hz`（应为 30Hz），1 分钟后才爬到 1.08 Hz → fake server 日志确认**评测期间一次都没被调用**（唯一连接是 check-inference 探活）→ 说明卡在物理 warmup，不是推理协议问题。
