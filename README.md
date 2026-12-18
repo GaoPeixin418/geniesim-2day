@@ -100,13 +100,25 @@ python scripts/analyze_results.py --roots /path/to/output/benchmark/if /path/to/
 
 **降级路径**：若镜像构建 / 资产下载卡超过 4 小时，放弃仿真闭环，改为下载 ModelScope `agibot_world/GenieSim3.0-Dataset` 的 LeRobot v2.1 task suite 做数据层分析（数据分布、action chunk、任务指令覆盖面），不依赖 GPU 渲染，保证两天仍有量化产出。
 
+## 交付文档
+
+| 文档 | 内容 |
+|---|---|
+| **`docs/TECHNICAL_REPORT.md`** | **完整技术报告**：系统栈、评测闭环方法论、实验设计与可比性、三组结果、核心诊断、贡献边界与 paper-worthy 缺口、局限/威胁效度、数据来源追溯、后续优先级 |
+| **`docs/RESUME_BULLETS.md`** | 四种篇幅/风格的简历段落（一行 / 精简 / 完整 / 英文）、诚实红线对照表、面试追问与回答要点 |
+| `docs/PITFALLS.md` | 18 条踩坑记录，按「现象 → 排查 → 真凶 → 可复用规律」，含错误结论的更正 |
+
 ## 目录结构
 
 ```
 scripts/init_cloud.sh        云实例分阶段初始化
 scripts/analyze_results.py   评测结果汇总 / 消融表
+scripts/day2_recover.sh      开机一键恢复 / 断点续跑
+scripts/day2_robust_ablation.sh  robust 五维消融
 experiments/                 量化结果、曲线、消融表（交付物）
-docs/PITFALLS.md             踩坑记录模板
+docs/TECHNICAL_REPORT.md     完整技术报告
+docs/RESUME_BULLETS.md       简历段落与面试问答
+docs/PITFALLS.md             踩坑记录
 ```
 
 ## 诚实红线
