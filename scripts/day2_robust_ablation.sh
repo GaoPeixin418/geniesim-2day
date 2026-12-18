@@ -7,8 +7,11 @@ LOG=/data/logs; mkdir -p "$LOG"
 CCLI=/home/isaac-sim/.local/bin/geniesim
 TASKS="g2op_robust_posegen_pick_block_color g2op_robust_camposgen_pick_block_color g2op_robust_instructgen_pick_block_color g2op_robust_camqualgen_pick_block_color g2op_robust_backgen_pick_block_color"
 
-echo "[0/3] 下载 robust 资产（6.42GiB unique，已下载部分自动跳过）"
-su - gpu -c 'geniesim assets download g2op_robust' 2>&1 | tail -3
+echo "[0/3] 资产检查"
+# 实测结论（PITFALLS P1-4）：g2op_if 与 g2op_robust 是同一 revision 下近乎相同的资产闭包
+#（1137 vs 1138 文件，73 张 HDR 背景两者都有），资产的 release 清单按 selector 绑定目录、
+# 不支持混装（"Destination belongs to a different release"）——所以 robust 直接复用 /data/assets，无需重下。
+echo "[=] robust 复用 g2op_if 资产（同 revision dfa58643，含 73 张 HDR 背景）"
 
 echo "[1/3] 推理服务健康检查"
 docker exec geniesim4 bash -lc "$CCLI benchmark check-inference --infer-host=127.0.0.1:8999" || {

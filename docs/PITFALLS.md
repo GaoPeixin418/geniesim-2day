@@ -101,6 +101,13 @@
 - **修复**：`cmd_up` 改为「容器存在则 `docker start`，不存在才 CLI up」+ 就绪判断改 `docker ps --filter status=running`；π0.5 加载实测 ~4 分钟（6.2GiB checkpoint restore 32s + JAX 编译），check-inference 等待从 4 分钟放宽到 6 分钟。
 - **可复用规律**：**「就绪」永远用状态查询（进程/端口/健康检查），不要用日志关键字**——日志是历史不是状态；写自动化脚本时，任何一步的非零退出/警告都要显式分支处理，不能指望后面的步骤兜底。
 
+### P1-4 `geniesim assets download` 需要 --dest，且资产目录按 selector 绑定 release 不可混装
+- **现象**：① `geniesim assets download g2op_robust` 直接报 `the following arguments are required: --dest`（昨天能跑是因为当时带了 --dest；且命令 `| tail -3` 把报错刷掉、脚本又没开 `set -e`，失败被静默吞掉）；② 补 `--dest /data/assets` 后报 `Destination belongs to a different release; choose another directory`，exit=1。
+- **排查顺序**：读 `download --help` 确认 --dest 语义 → 怀疑目录被 g2op_if 占用 → 读 `/data/assets/.geniesim-assets.json`（release 清单：selectors=["g2op_if"]、revision、每个文件的 sha256）→ 对比 `assets plan g2op_robust` 的输出发现两边是**同一 revision dfa58643、文件数 1137 vs 1138、73 张 HDR 背景两边都有**。
+- **真凶**：CLI 把资产目录和「selector 集合的 release」绑定（release_id 由 selectors 算出），防止不同套件混装出版本错乱；而 robust 套件和 if 套件在该 revision 下资产闭包几乎相同，robust 各维度（含 backgen 的 HDR 背景）直接复用现有 /data/assets 即可。
+- **修复**：不下载，`day2_robust_ablation.sh` 的 step 0 改为说明性日志。posegen 实跑验证通过。
+- **可复用规律**：遇到「different release」类报错先读目录里的 manifest 文件（`.geniesim-assets.json`），对比 plan 输出的 revision/文件清单再决定动不动；另外 **`cmd | tail -n` 会掩盖退出码**，关键步骤要么 `set -o pipefail`+显式判 rc，要么先落日志再 tail。
+
 ### P1-1 首次冒烟：物理初始化 120s 超时（冷启动 warmup 未完成）
 - **现象**：`benchmark run` 场景加载成功、`evaluate_ret_00.json` 已生成，但 2 分 40 秒后 `run_on_render_loop timed out after 120s for APICore._collect_init_physics: retired_before_start`，episode 中止、结果文件被清理。
 - **排查顺序**：评测日志逐行看时间线 → 发现 `[Physics Callback] 0.02 Hz`（应为 30Hz），1 分钟后才爬到 1.08 Hz → fake server 日志确认**评测期间一次都没被调用**（唯一连接是 check-inference 探活）→ 说明卡在物理 warmup，不是推理协议问题。
