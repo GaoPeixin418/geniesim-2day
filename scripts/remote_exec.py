@@ -5,6 +5,7 @@ Usage:
   set GENIESIM_SSH_PASS=...   (env var, never hardcode)
   python remote_exec.py run "nvidia-smi"
   python remote_exec.py push local.sh /root/remote.sh
+  python remote_exec.py pull /root/result.json ./result.json
   python remote_exec.py runfile scripts/init_cloud.sh check
 
 Connection params come from env vars with sane defaults for the 9gpu instance:
@@ -65,6 +66,14 @@ def sftp_push(client, local, remote):
     print("[remote_exec] uploaded %s -> %s" % (local, remote))
 
 
+def sftp_pull(client, remote, local):
+    os.makedirs(os.path.dirname(os.path.abspath(local)), exist_ok=True)
+    sftp = client.open_sftp()
+    sftp.get(remote, local)
+    sftp.close()
+    print("[remote_exec] downloaded %s -> %s" % (remote, local))
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -75,6 +84,9 @@ def main():
             rc = stream_command(client, sys.argv[2])
         elif action == "push":
             sftp_push(client, sys.argv[2], sys.argv[3])
+            rc = 0
+        elif action == "pull":
+            sftp_pull(client, sys.argv[2], sys.argv[3])
             rc = 0
         elif action == "runfile":
             local = sys.argv[2]
