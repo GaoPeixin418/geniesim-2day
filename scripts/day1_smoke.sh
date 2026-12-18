@@ -9,16 +9,23 @@ set -uo pipefail
 LOG=/data/logs; mkdir -p "$LOG"
 
 cmd_up() {
-  # 起容器（headless）。镜像名/容器名由 CLI 固定：geniesim4
-  geniesim docker6.2 up --headless 2>&1 | tee "$LOG/docker_up.log"
-  echo "[*] 等待 GENIESIM_READY ..."
+  # 容器已存在（exited）时 CLI 的 up 会直接拒绝，必须 docker start 复用；
+  # 就绪判断用「容器 running 状态」而不是 grep 历史日志——
+  # 旧日志里的 GENIESIM_READY 会造成假阳性（见 PITFALLS P1-3）。
+  if docker ps -a --format '{{.Names}}' | grep -qx geniesim4; then
+    echo "[*] 复用已存在的 geniesim4 容器"
+    docker start geniesim4
+  else
+    geniesim docker6.2 up --headless 2>&1 | tee "$LOG/docker_up.log"
+  fi
+  echo "[*] 等待容器进入 running ..."
   for i in $(seq 1 60); do
-    if geniesim docker6.2 logs 2>&1 | grep -q GENIESIM_READY; then
-      echo "[+] GENIESIM_READY"; return 0
+    if [ -n "$(docker ps -q --filter name=^geniesim4$ --filter status=running)" ]; then
+      echo "[+] geniesim4 running"; return 0
     fi
-    sleep 10
+    sleep 5
   done
-  echo "[-] 等待超时，看 $LOG 与 geniesim docker6.2 logs"; return 1
+  echo "[-] 等待超时，看 docker logs geniesim4"; return 1
 }
 
 # 容器内 geniesim 的绝对路径（docker exec 默认 root 登录，PATH 不含此目录）

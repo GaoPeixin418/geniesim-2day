@@ -94,6 +94,13 @@
 - **修复**：root 系统级 `pip install modelscope` 后立即 `pip install 'typing_extensions==4.12.2'` 钉回，验证 `import geniesim_ros, geniesim_benchmark` 通过。
 - **可复用规律**：**同一宿主 Python 环境混装「仿真栈 + 数据栈」时，每次 pip install 后必须回读一次被升降级的共享包**（pip 输出里的 WARNING 行），特别是 typing_extensions / pydantic / numpy 这类底层包；钉版本比事后排查便宜得多。
 
+### P1-3 grep 历史日志当就绪信号，假阳性放行了后续步骤
+- **现象**：实例重启后跑恢复脚本，`geniesim docker6.2 up` 提示 `Container geniesim4 exists (state: exited)` 拒绝启动，但等待循环立刻打印 `[+] GENIESIM_READY` 继续往下走；直到 check-inference 连续 4 分钟失败、`docker ps` 为空才发现**容器根本没起来**。
+- **排查顺序**：check-inference 失败 → 先怀疑推理服务（log 显示模型 32s restore 完成、8999 正常监听）→ 排除推理端 → `docker ps` 为空 → 回头读容器启动输出，发现 CLI 拒绝启动的 warning 被忽略。
+- **真凶**：`day1_smoke.sh` 的就绪判断是 `geniesim docker6.2 logs | grep GENIESIM_READY`——**容器日志是追加的历史记录**，上次成功运行的 READY 字样还在，grep 必然命中，与本次状态无关。两个独立 bug 叠加：① CLI 的 `up` 只处理「容器不存在」场景，已存在 exited 时拒绝且脚本没处理；② 就绪信号用日志 grep 而非状态查询。
+- **修复**：`cmd_up` 改为「容器存在则 `docker start`，不存在才 CLI up」+ 就绪判断改 `docker ps --filter status=running`；π0.5 加载实测 ~4 分钟（6.2GiB checkpoint restore 32s + JAX 编译），check-inference 等待从 4 分钟放宽到 6 分钟。
+- **可复用规律**：**「就绪」永远用状态查询（进程/端口/健康检查），不要用日志关键字**——日志是历史不是状态；写自动化脚本时，任何一步的非零退出/警告都要显式分支处理，不能指望后面的步骤兜底。
+
 ### P1-1 首次冒烟：物理初始化 120s 超时（冷启动 warmup 未完成）
 - **现象**：`benchmark run` 场景加载成功、`evaluate_ret_00.json` 已生成，但 2 分 40 秒后 `run_on_render_loop timed out after 120s for APICore._collect_init_physics: retired_before_start`，episode 中止、结果文件被清理。
 - **排查顺序**：评测日志逐行看时间线 → 发现 `[Physics Callback] 0.02 Hz`（应为 30Hz），1 分钟后才爬到 1.08 Hz → fake server 日志确认**评测期间一次都没被调用**（唯一连接是 check-inference 探活）→ 说明卡在物理 warmup，不是推理协议问题。

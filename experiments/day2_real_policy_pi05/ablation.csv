@@ -1,0 +1,15 @@
+suite,file,metric,value,status
+day2_real_policy_pi05,evaluate_ret_01.json,instruction::Right arm picks up red block on the table,0.95,ok
+day2_real_policy_pi05,evaluate_ret_01.json,instruction::Left arm picks up yellow block on the table,0.8,ok
+day2_real_policy_pi05,evaluate_ret_01.json,instruction::Right arm picks up blue block on the table,0.95,ok
+day2_real_policy_pi05,evaluate_ret_01.json,instruction::Left arm picks up green block on the table,1.0,ok
+day2_real_policy_pi05,evaluate_ret_01.json,instruction::Right arm picks up purple block on the table,0.95,ok
+day2_real_policy_pi05,evaluate_ret_01.json,instruction::Left arm picks up red block on the table,0.75,ok
+day2_real_policy_pi05,evaluate_ret_01.json,instruction::Right arm picks up green block on the table,1.0,ok
+day2_real_policy_pi05,evaluate_ret_01.json,instruction::Left arm picks up purple block on the table,0.65,ok
+day2_real_policy_pi05,evaluate_ret_01.json,instruction::Left arm picks up blue block on the table,0.85,ok
+day2_real_policy_pi05,evaluate_ret_01.json,instruction::Right arm picks up yellow block on the table,0.95,ok
+day2_real_policy_pi05,evaluate_ret_01.json,step::Follow,0.99,ok
+day2_real_policy_pi05,evaluate_ret_01.json,step::PickUpOnGripper,0.78,ok
+day2_real_policy_pi05,evaluate_ret_01.json,task_average,0.885,ok
+day2_real_policy_pi05,evaluate_ret_01.json,episode_counts,,attempted=100 completed=78 failed=22

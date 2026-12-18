@@ -1,0 +1,1458 @@
+{
+    "version": 1,
+    "run_id": "2711cc7197384732b4b664a544167d01",
+    "result_file": "evaluate_ret_00.json",
+    "identity": {
+        "parameters": {
+            "num_episode": 1,
+            "policy_class": "DemoPolicy",
+            "env_class": "DummyEnv",
+            "task_name": "table_task_1_g2_op",
+            "sub_task_name": "pick_block_color",
+            "resume_id": "",
+            "fps": 30,
+            "record": false,
+            "record_state": false,
+            "record_world_camera": false,
+            "model_arc": "corobot",
+            "interactive": false,
+            "seed": 1,
+            "preview": false,
+            "enable_vec": 0,
+            "shared_cam_render_frames": 8,
+            "shared_cam_first_render_frames": 8,
+            "num_instances": 0,
+            "instance_ids": "",
+            "realprobe": false,
+            "policy_action_interp_substeps": 1,
+            "infer_settle_timeout": 1.0,
+            "language_perturbation": false,
+            "language_perturbation_config": "",
+            "pause_physics_during_inference": false,
+            "gripper_drive_max_force": -1.0
+        },
+        "task_config": {
+            "generalization": {
+                "material": {
+                    "enable": true,
+                    "num": 0
+                }
+            },
+            "objects": {
+                "constraints": null,
+                "extra_objects": [],
+                "fix_objects": [],
+                "task_related_objects": []
+            },
+            "problem_instance": 0,
+            "recording_setting": {
+                "camera_list": [
+                    "/genie/head_link3/head_front_Camera",
+                    "/genie/gripper_l_base_link/Left_Camera",
+                    "/genie/gripper_r_base_link/Right_Camera"
+                ],
+                "fps": 30,
+                "num_of_episode": 6
+            },
+            "robot": {
+                "arm": "right",
+                "robot_cfg": "G2_omnipicker.json",
+                "robot_id": "G2",
+                "robot_init_pose": {
+                    "workspace_00": {
+                        "position": [
+                            -0.71,
+                            0.0,
+                            0.0
+                        ],
+                        "quaternion": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    }
+                }
+            },
+            "scene": {
+                "function_space_objects": {
+                    "workspace_00": {
+                        "material_obj_prim": {},
+                        "position": [
+                            -4.03,
+                            -0.032,
+                            0.80621
+                        ],
+                        "quaternion": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "size": [
+                            0,
+                            0,
+                            0
+                        ]
+                    },
+                    "workspace_00_extra": {
+                        "position": [
+                            -4.56,
+                            0.01,
+                            1.12314
+                        ],
+                        "quaternion": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "size": [
+                            0,
+                            0,
+                            0
+                        ]
+                    },
+                    "workspace_00_ground": {
+                        "position": [
+                            -4,
+                            -0.07,
+                            0.5
+                        ],
+                        "quaternion": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "size": [
+                            0.9,
+                            1,
+                            1
+                        ]
+                    }
+                },
+                "scene_id": "gm_supermarket_01/workspace_00",
+                "scene_info_dir": "/background/home/home_b_aligned/",
+                "scene_usd": "/background/home/home_b_aligned/background.usda"
+            },
+            "stages": [
+                {
+                    "action": "pick",
+                    "active": {
+                        "object_id": "gripper",
+                        "primitive": null
+                    },
+                    "extra_params": {
+                        "pick_up_direction": "x",
+                        "pick_up_distance": 0.12
+                    },
+                    "passive": {
+                        "object_id": "",
+                        "primitive": null
+                    }
+                }
+            ],
+            "task": "table_task_1_g2_op",
+            "specific_task_name": "table_task_1_g2_op",
+            "sub_task_name": "pick_block_color",
+            "language_perturbation": false,
+            "language_perturbation_config": ""
+        },
+        "instances": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+        ],
+        "inputs": {
+            "llm_task/pick_block_color/0/graph.dot": "e7a64a739b068fbd5c37c5bdddc0c98f34744d64666b39ecbe4181ef9cf2f1a4",
+            "llm_task/pick_block_color/0/graph.svg": "0155d9bcc18f50d5813147bdc526da99e048f44afed304f98d8864b54b521b07",
+            "llm_task/pick_block_color/0/instructions.json": "1540f5df36a00e7b64385dfc0d1f747256139b613ecc699585529f3f15c80f55",
+            "llm_task/pick_block_color/0/problems.json": "cffaec8fc204900ea57efcb1e3d88a957b434a64466e2f36a16f7db54df0ca9d",
+            "llm_task/pick_block_color/0/scene.usda": "e697b7cd8604b12eedb932e9d60ec680815f352073aa517cbf4115fe941c8676",
+            "llm_task/pick_block_color/0/scene_info.json": "d3a2ed2dda1a49fb01da570f002e8eaab3f0cfb67049b8f56105f2871ffcc980",
+            "llm_task/pick_block_color/1/graph.dot": "500868232ec98f93b805493d264035e9dd9fb66c9f7b60dd69f31f456d9c5582",
+            "llm_task/pick_block_color/1/graph.svg": "7e270736edcbf422308fe4799433c75f7174e29f30c474c2f5a9b050a362c282",
+            "llm_task/pick_block_color/1/instructions.json": "7616c301a6d6836f2016f2c5e5bc21368e56fabc6545af52d6d4258faefce043",
+            "llm_task/pick_block_color/1/problems.json": "c79bb66c82e61c63ff63b5aae2be1cb02582e599c9388ac34f67703b43b1e134",
+            "llm_task/pick_block_color/1/scene.usda": "c4780de67c91863a459a4f797a1e1b35a0cb6890117b133c4a54017f5d080f64",
+            "llm_task/pick_block_color/1/scene_info.json": "2b047bf0773d61c0426e32cc1b08fe2f52a1e8055e5f87dd49babdca3e9ef627",
+            "llm_task/pick_block_color/2/graph.dot": "d23e1c6c1532dc0cd2cf86de4d63920f5ea00f6246a3b1bf217da5aaf72f34d6",
+            "llm_task/pick_block_color/2/graph.svg": "67ba987c550a7adc4867d0a0819abac8c3e73a40b4bf3f01ef74917737d2648c",
+            "llm_task/pick_block_color/2/instructions.json": "6ff3cb32dcc39d91c9e80e5c13b9567768e144802d8269949fbd17252f78cbaf",
+            "llm_task/pick_block_color/2/problems.json": "c3f405e24e3d04518fa4defb8fe674695b00b7b51994518ea469790dcb9c5835",
+            "llm_task/pick_block_color/2/scene.usda": "42e9c75f14e77b16421839be2322f53114adfd7b35ffebe3870a82118ca92cc7",
+            "llm_task/pick_block_color/2/scene_info.json": "21b46a270460407e20ce31020d7b7bbc0eca8e7c51ca9e809925a773d1d217c5",
+            "llm_task/pick_block_color/3/graph.dot": "5dd376d07b6618059fbd9893febe71a60944d4196747c72e6c246cdaa15473ca",
+            "llm_task/pick_block_color/3/graph.svg": "9226bd4b006c74487b9b8c3630a010f071380ce78a3c5899bcacbd1fa28ea39e",
+            "llm_task/pick_block_color/3/instructions.json": "40d30edc64dc34c624b0c8af7f54902101611dc95c624fa1af823f666cba8a96",
+            "llm_task/pick_block_color/3/problems.json": "b4819f995a795a8033da707ce6bbd655e615e288f8d38eaf1958ba068a4cfe4e",
+            "llm_task/pick_block_color/3/scene.usda": "622a4e1e91efd51de39f3d3de07b25cc540cbaa42726f3f28875022e7f770362",
+            "llm_task/pick_block_color/3/scene_info.json": "1ed2b2f53345ee4977dbfd2c1dc56d63389fd46b6efee17b5722a8079066c312",
+            "llm_task/pick_block_color/4/graph.dot": "b5f8437ba48eb2bbe57efe67d9d11f2c17e7b0ea02ae50874d3289bd3f3a161d",
+            "llm_task/pick_block_color/4/graph.svg": "2a110db324c17e8e2bb4bf99d05b0805e990de5d57802235ad4758003e480b79",
+            "llm_task/pick_block_color/4/instructions.json": "d7ab526730ec124019a6927a3843269e44b93194e3d06f0bff0763d242f72b20",
+            "llm_task/pick_block_color/4/problems.json": "50afa2ca9130ca9e5a9b9189cdb27b746fef13092ea3b8baae45ff71db573239",
+            "llm_task/pick_block_color/4/scene.usda": "4ccc3bfd24604db60afe9f2a01234cec6afed9579b26fd31217a2b277c289d2e",
+            "llm_task/pick_block_color/4/scene_info.json": "0f1cf003311353f6b798e3785f1f3174960dedb1732dd2d69e412285458f95bb",
+            "llm_task/pick_block_color/5/graph.dot": "009d06142850f87ad0fc9d6ce7e7f3a5b188fd95bdace6b3186ead27469a7417",
+            "llm_task/pick_block_color/5/graph.svg": "3119ea7a6c6b95fa9a927b5b1b6f3eb4ef0a5dc7469f4bd2b94723b947f6caa3",
+            "llm_task/pick_block_color/5/instructions.json": "328ec4e8c97bd013764d46b0234f63037bc540d17d45952c34036c0d42fe7f29",
+            "llm_task/pick_block_color/5/problems.json": "a1c2b09835d9effbee056fcda487f1c925fadb8c55ead1467f373c30e76979a6",
+            "llm_task/pick_block_color/5/scene.usda": "eed1f8230c8c17487993ba4c2c129a8b145b2ed60611207e0d60847d8b68e373",
+            "llm_task/pick_block_color/5/scene_info.json": "f2aa8253016cd75988516a6d4c246660b5152139c476aeffa5827b987c9b367a",
+            "llm_task/pick_block_color/6/graph.dot": "9d4858ad5b15a7c9479a3e0515a4cdb07e06d48a49a775b2fbbc6a131e0a5bce",
+            "llm_task/pick_block_color/6/graph.svg": "7711963b919e0f872bea163e249c3166e0c0763450e111b325208056827aea35",
+            "llm_task/pick_block_color/6/instructions.json": "e64eef522457c207856e4102f20a850071c07bf5e3ee99ee045b5109752a6971",
+            "llm_task/pick_block_color/6/problems.json": "fa3782253ce38ab056c4051c0b3b3a25085ac7ed137552fd4dfb724eeae4436b",
+            "llm_task/pick_block_color/6/scene.usda": "fd4406522562a15a7ac62afd4a6f9fefc00c3099ffdc3f4879ffb58a72ef23f3",
+            "llm_task/pick_block_color/6/scene_info.json": "a45af46a95d27725038d8a4fc9edf0b00565605bb8ada10a70620e9af66d3309",
+            "llm_task/pick_block_color/7/graph.dot": "831081fa9b86a437efd2d4e3680dc6ac46e4757f9a8de6986f45ff5a09fcaafc",
+            "llm_task/pick_block_color/7/graph.svg": "d06f1d16a05248743ee3bdd82db62a76d2e45b05e8518fbf220efc0c95841e48",
+            "llm_task/pick_block_color/7/instructions.json": "0d22cab4cdc3c1b5802158e4c2378b7e1b7bc05a070a371a40ad0365c6daf323",
+            "llm_task/pick_block_color/7/problems.json": "b9f298f5e707080fbec8f66d6755214ebfe27e419c956291e0da1a574b3920e0",
+            "llm_task/pick_block_color/7/scene.usda": "e1172d0875576b1a650eab966d21a2df7a265aff7ab0a8f58ea60c5d13ac232a",
+            "llm_task/pick_block_color/7/scene_info.json": "b4b66429b6d5954079cbe1e4902118256927cd366b1785b20afb7896b6261287",
+            "llm_task/pick_block_color/8/graph.dot": "cda1d7c1a5fbb9b866fb2654772f2a2fd12becea1e19c8975c74e3eebcdf7e66",
+            "llm_task/pick_block_color/8/graph.svg": "b0b9e8b4ec47315a0be4202ed7f3b88f94c294658d86f0aa773c7b18e33edaeb",
+            "llm_task/pick_block_color/8/instructions.json": "8a37804bf6c3945e3c10fc84547fad0c8d82fe373fd8340eb0b7be25615c879f",
+            "llm_task/pick_block_color/8/problems.json": "84427f51dd832976493c32fe3a4e7b03ac623173a4d236c400bc90fcad73971b",
+            "llm_task/pick_block_color/8/scene.usda": "00fb56a7d12a8055fc07693c8357149950dd3cc3d9e57e211f72aca5a0684e92",
+            "llm_task/pick_block_color/8/scene_info.json": "3d2d813fa57f601998e82295d6e7e48c48fbb9280ccb00d662e6dcdb58e59f30",
+            "llm_task/pick_block_color/9/graph.dot": "6b7a614dd12a50bd01eb26d7de2ff54d1c363e2107a4b6f954a1124fe5adfd02",
+            "llm_task/pick_block_color/9/graph.svg": "fc430885fccad38a283878699c8e1c7b493b2d5acd7f854760b9ca28ed78f4c6",
+            "llm_task/pick_block_color/9/instructions.json": "89d86b212ecf4c2fe901c445b961e02097140afefc05c04c924854d9871cc811",
+            "llm_task/pick_block_color/9/problems.json": "f51091be00f1192ec8c3e8c210405790d771f06f27d7cf6e8bc088423ab523b7",
+            "llm_task/pick_block_color/9/scene.usda": "0212be23820d6e0bbdd6efec46d1c165c59563f7063d97546f2a57434b8ce111",
+            "llm_task/pick_block_color/9/scene_info.json": "e7562c01befd754a8eb1a5d56634dc6d41b790765f99b99cb18916207bd0a751",
+            "llm_task/pick_block_color/10/instructions.json": "db6f05070865fee06b53dd8a0fefaa22c32825f82ff3db461cc2cbd967e0e5b0",
+            "llm_task/pick_block_color/10/problems.json": "8756716b55b6383490682833f705c57dc9352b3c98db05df3cd0d80fa9a9afdb",
+            "llm_task/pick_block_color/10/scene.usda": "0a7248f8be55fe81d06cc1798d4020bfb3e2b4be74ec4a4c71fe6a6a411dc106",
+            "llm_task/pick_block_color/10/scene_info.json": "b39a5c0a59f700aa96c991fbbfeaf44b6bc73345895aa0c88e486bd123e8e249",
+            "llm_task/pick_block_color/11/instructions.json": "09d55d0b0b726e6f2f976169debc7b985b46ea0a2e78b57e972540266887438b",
+            "llm_task/pick_block_color/11/problems.json": "8cf585b35834a78640f5f5bba9c05820f66fa4fb3ea001e38e16d61943f7c7b1",
+            "llm_task/pick_block_color/11/scene.usda": "161376a35fd8bb7e0f129bb4690a46998f54c74176119e77d3eeff3c4074b8d6",
+            "llm_task/pick_block_color/11/scene_info.json": "7558264168524920ce2fa606632b650e826ab109d64016caf862eae07e0c94c9",
+            "llm_task/pick_block_color/12/instructions.json": "3ede23b2018d17c5ac2e1d7f65fde2f116a93840619ccdf245c35fd8b515f0d6",
+            "llm_task/pick_block_color/12/problems.json": "f0177b14149a4daa1dcd0cc11d389212a0e105a71c9c72edb1265392f53fab6f",
+            "llm_task/pick_block_color/12/scene.usda": "44c2213cade0806d8ba5ca6cb3fed51d008f93844f06bcabcb80352f2b622a77",
+            "llm_task/pick_block_color/12/scene_info.json": "9a6da4d9ae78ce680b0241b42a9ae576c326bad067624709aeebfb79334603c8",
+            "llm_task/pick_block_color/13/instructions.json": "687f7c5d1b49678c287ebac9cdffda6f964221f3e3d14e937d79b699d3aec94a",
+            "llm_task/pick_block_color/13/problems.json": "7118f837eeef6427f3c12d9fc0d9f1c909ab1e853b99ca0c593fbc3f487b5f0a",
+            "llm_task/pick_block_color/13/scene.usda": "bbe0d9592b5f5eb6ba0cc93a30233120d0c56e7e149c3a0f4a2d024feed4138b",
+            "llm_task/pick_block_color/13/scene_info.json": "0f2110f8e6c664a6b3bd0ef4c9d2627cd1165a96fdd06af181d3f8e4d44f0a61",
+            "llm_task/pick_block_color/14/instructions.json": "a1ca75afac901b48649c7b0328281ab88b4db66f7a117826a7e90e55efb70e8e",
+            "llm_task/pick_block_color/14/problems.json": "98d1b07d486f29179379fb60e5728a65547531e9b5d5d04263a524b0eefb91cc",
+            "llm_task/pick_block_color/14/scene.usda": "57b65610280f6153616f21acba60ebc72fc6c035b0a54a2346ea52786d139809",
+            "llm_task/pick_block_color/14/scene_info.json": "71b1c50d632c722c786fde2bd28c2516db7502e8ae150861ea925c31e50f4081",
+            "llm_task/pick_block_color/15/instructions.json": "81b6434a12f9604ebeefec0223321dbf19caee79dda60a07df5727d1f608c642",
+            "llm_task/pick_block_color/15/problems.json": "cb965e0647e831ede55551c098f7a8e7bcd604f025063d804e5cb5128d4e756d",
+            "llm_task/pick_block_color/15/scene.usda": "ac392da2ee847b07a2261b7555eb4e4e1aa189ba6b9b154f4de69fcac761a3e9",
+            "llm_task/pick_block_color/15/scene_info.json": "0a36c50b2c77311a0031ae88995bc6fd93da406b866237dc4822926b516b21e0",
+            "llm_task/pick_block_color/16/instructions.json": "975c7f390d61ed3b9fbf9f6d8ff62d4ad95901efba2135bb7efae416c7c5bca8",
+            "llm_task/pick_block_color/16/problems.json": "a873f64183845f6934db25d097f1e224f467439c97ceea9a6b7389c93ef7f2bb",
+            "llm_task/pick_block_color/16/scene.usda": "0e2207bcb69f297d34433cfbca1c1dfe231370a9092d1c7caa725be9d8c29d58",
+            "llm_task/pick_block_color/16/scene_info.json": "a318ba1149f829bd63ff2b8a42718dc1b7c47634185d33479f4b2748f26fc966",
+            "llm_task/pick_block_color/17/instructions.json": "a943f58b43a750a6c2c49e72735218c232f5eafa36991744e3e1fc2fbc6cebf5",
+            "llm_task/pick_block_color/17/problems.json": "2195d82d51a6b1f8601bfc4b3d0472b59a04774dc10493f7a03a734c64bf2a10",
+            "llm_task/pick_block_color/17/scene.usda": "fe369a9cf6d9e825d34e97d4bad9143853232e47fcf5e5aba71bcb38f1373200",
+            "llm_task/pick_block_color/17/scene_info.json": "767a119bb422f94d927a073d97391b4c491696f1587c7a71b8751b37f7418189",
+            "llm_task/pick_block_color/18/instructions.json": "af9187fe916cb68a33612e639e18b58d8b905a2e7c9f47234a17a8d420187d4c",
+            "llm_task/pick_block_color/18/problems.json": "8cc81c9ca4a95c5d7b4cfd4fc875c57deff19b1e4359b69a420eed5d4bda4381",
+            "llm_task/pick_block_color/18/scene.usda": "3fec50bbd0db56110208b53234c534c154fb545bb2acf4c781a6756d15a6f582",
+            "llm_task/pick_block_color/18/scene_info.json": "90e24b2c5ee63b9ef06b9fb93e7d57922765c1397cf4c6724670c8ca95221a31",
+            "llm_task/pick_block_color/19/instructions.json": "ef5b8a60bf477285ee6a914a25b3392e77314aef64083b2c113bd38836b255c1",
+            "llm_task/pick_block_color/19/problems.json": "7c8c203b81dfad734cbd8a53eb4ee73ef76a1085d828c3fd6273c3e239d6d4b3",
+            "llm_task/pick_block_color/19/scene.usda": "9f235b22f0559f273ff39fb0c787ebdc38f18f0f108c3977e2422b463ca220fe",
+            "llm_task/pick_block_color/19/scene_info.json": "b497f05a2ba7bfd6ea20d36b009ba68cdb71dac5db58406ee5bf4588de18e89c",
+            "instruction_perturbation": "17e48615fb817ccfeb153fa67b09b54d9a3baa464b2746ccb0ca84a645f0fa63",
+            "scoring/__init__.py": "2e4d00928a908317374b72e69ff518ae72e168e7cfb748e376fabc3b9463098f",
+            "scoring/checkpoint.py": "288cb0215d6a1d8675ef46fe21bedefc26e327f5a2e37f609292a36f0ccfa5c9",
+            "scoring/dexhand2.py": "3dffe75a043b2b1ecf2a9992ec164fca4634f1183a15d7114d9da3ba5a26c4d2",
+            "scoring/dexhand2_score_weights.json": "b97f9869d30d1cefe01bf4c6640e7c8def78d34a9932131e60c0c8096f3458db",
+            "scoring/eval_utils.py": "3354ef6332902123badaff55ab69e784a1874bdc3de39ae06cb691e288f838bb",
+            "scoring/local_recorder.py": "567d186567284994eb0b513764a44daadc140e538ecdd8acac028da32ce9631b",
+            "scoring/observations.py": "c182041769eda2be1f96ca92f783d9e4c735160067947d17924814937a877550",
+            "scoring/policy_budget.py": "8afbeb89f21bb5632f01f09e7d2d50f7f86deaf9ba5a9c936bcb355dc7f8d1a0",
+            "scoring/record_topics.json": "3ca7dd243d93e2ef9a8419fc0fcb753261c1e913344dd6ad9c02aa9afc9ac941",
+            "scoring/score_groups.py": "133d7a5ebfd8b75fdeaacf6d27fb5c64b9e47e80262ea4530b6ddef3178ef28d",
+            "scoring/task_score_weights.json": "d6bee3a34408347251acbe849b0949e47fa155a4118bfcd403862b7e1fde9b9a",
+            "scoring/weighted_scoring.py": "26ef1e2f5176024044a6e73240e46bf3c09949ba0c2c4be38ccfd789ff0f5652"
+        },
+        "app": {
+            "physics_step": 120,
+            "rendering_step": 60,
+            "enable_curobo": false,
+            "reset_fallen": false,
+            "enable_ros": false,
+            "record_img": false,
+            "record_video": false,
+            "render_mode": "RaytracedLighting",
+            "disable_physics": false,
+            "data_convert": false,
+            "enable_gpu_dynamics": false,
+            "enable_rate_limit": true,
+            "enable_playback": false,
+            "enable_pub_depth_camera": false,
+            "on_demand_render": false,
+            "enable_deformable": false,
+            "show_pin_sphere": false,
+            "log_jaw_pocket_counts": false,
+            "enable_gripper_collision": false,
+            "main_loop_stall_timeout_s": 300.0
+        }
+    },
+    "plan": [
+        {
+            "episode_idx": 0,
+            "instance_id": 0,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 1,
+            "instance_id": 0,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 2,
+            "instance_id": 0,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 3,
+            "instance_id": 0,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 4,
+            "instance_id": 0,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 5,
+            "instance_id": 1,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 6,
+            "instance_id": 1,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 7,
+            "instance_id": 1,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 8,
+            "instance_id": 1,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 9,
+            "instance_id": 1,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 10,
+            "instance_id": 2,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 11,
+            "instance_id": 2,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 12,
+            "instance_id": 2,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 13,
+            "instance_id": 2,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 14,
+            "instance_id": 2,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 15,
+            "instance_id": 3,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 16,
+            "instance_id": 3,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 17,
+            "instance_id": 3,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 18,
+            "instance_id": 3,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 19,
+            "instance_id": 3,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 20,
+            "instance_id": 4,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 21,
+            "instance_id": 4,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 22,
+            "instance_id": 4,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 23,
+            "instance_id": 4,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 24,
+            "instance_id": 4,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 25,
+            "instance_id": 5,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 26,
+            "instance_id": 5,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 27,
+            "instance_id": 5,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 28,
+            "instance_id": 5,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 29,
+            "instance_id": 5,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 30,
+            "instance_id": 6,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 31,
+            "instance_id": 6,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 32,
+            "instance_id": 6,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 33,
+            "instance_id": 6,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 34,
+            "instance_id": 6,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 35,
+            "instance_id": 7,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 36,
+            "instance_id": 7,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 37,
+            "instance_id": 7,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 38,
+            "instance_id": 7,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 39,
+            "instance_id": 7,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 40,
+            "instance_id": 8,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 41,
+            "instance_id": 8,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 42,
+            "instance_id": 8,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 43,
+            "instance_id": 8,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 44,
+            "instance_id": 8,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 45,
+            "instance_id": 9,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 46,
+            "instance_id": 9,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 47,
+            "instance_id": 9,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 48,
+            "instance_id": 9,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 49,
+            "instance_id": 9,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 50,
+            "instance_id": 10,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 51,
+            "instance_id": 10,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 52,
+            "instance_id": 10,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 53,
+            "instance_id": 10,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 54,
+            "instance_id": 10,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 55,
+            "instance_id": 11,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 56,
+            "instance_id": 11,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 57,
+            "instance_id": 11,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 58,
+            "instance_id": 11,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 59,
+            "instance_id": 11,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 60,
+            "instance_id": 12,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 61,
+            "instance_id": 12,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 62,
+            "instance_id": 12,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 63,
+            "instance_id": 12,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 64,
+            "instance_id": 12,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 65,
+            "instance_id": 13,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 66,
+            "instance_id": 13,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 67,
+            "instance_id": 13,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 68,
+            "instance_id": 13,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 69,
+            "instance_id": 13,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 70,
+            "instance_id": 14,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 71,
+            "instance_id": 14,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 72,
+            "instance_id": 14,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 73,
+            "instance_id": 14,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 74,
+            "instance_id": 14,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 75,
+            "instance_id": 15,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 76,
+            "instance_id": 15,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 77,
+            "instance_id": 15,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 78,
+            "instance_id": 15,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 79,
+            "instance_id": 15,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 80,
+            "instance_id": 16,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 81,
+            "instance_id": 16,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 82,
+            "instance_id": 16,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 83,
+            "instance_id": 16,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 84,
+            "instance_id": 16,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 85,
+            "instance_id": 17,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 86,
+            "instance_id": 17,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 87,
+            "instance_id": 17,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 88,
+            "instance_id": 17,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 89,
+            "instance_id": 17,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 90,
+            "instance_id": 18,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 91,
+            "instance_id": 18,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 92,
+            "instance_id": 18,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 93,
+            "instance_id": 18,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 94,
+            "instance_id": 18,
+            "file_idx": 0,
+            "episode_id": 4
+        },
+        {
+            "episode_idx": 95,
+            "instance_id": 19,
+            "file_idx": 0,
+            "episode_id": 0
+        },
+        {
+            "episode_idx": 96,
+            "instance_id": 19,
+            "file_idx": 0,
+            "episode_id": 1
+        },
+        {
+            "episode_idx": 97,
+            "instance_id": 19,
+            "file_idx": 0,
+            "episode_id": 2
+        },
+        {
+            "episode_idx": 98,
+            "instance_id": 19,
+            "file_idx": 0,
+            "episode_id": 3
+        },
+        {
+            "episode_idx": 99,
+            "instance_id": 19,
+            "file_idx": 0,
+            "episode_id": 4
+        }
+    ],
+    "completed": [
+        {
+            "episode_idx": 0,
+            "instance_id": 0,
+            "file_idx": 0,
+            "episode_id": 0,
+            "bag": null,
+            "result_digest": "df0b594e8599284cf75677a2deefb7c91949c859caf4db0ee128d8303e920556"
+        },
+        {
+            "episode_idx": 1,
+            "instance_id": 0,
+            "file_idx": 0,
+            "episode_id": 1,
+            "bag": null,
+            "result_digest": "6a899da3fddbf63aa75b1b8961ec9b6e30a8e33f992fc8632cacc83425256208"
+        },
+        {
+            "episode_idx": 2,
+            "instance_id": 0,
+            "file_idx": 0,
+            "episode_id": 2,
+            "bag": null,
+            "result_digest": "ce73b898a89333fe19c4eccd939da9a82edfec91d63b8862dfc4308d7eaf09c9"
+        },
+        {
+            "episode_idx": 3,
+            "instance_id": 0,
+            "file_idx": 0,
+            "episode_id": 3,
+            "bag": null,
+            "result_digest": "87c5b002211951c3aaf8504ba0c4818e384d127144ac9d11cc115b14f8444f50"
+        },
+        {
+            "episode_idx": 4,
+            "instance_id": 0,
+            "file_idx": 0,
+            "episode_id": 4,
+            "bag": null,
+            "result_digest": "d46bf706018e89ba5965c0b81d9d8d7dae41d2a3931702d8e91f4b00055a89ae"
+        },
+        {
+            "episode_idx": 5,
+            "instance_id": 1,
+            "file_idx": 0,
+            "episode_id": 0,
+            "bag": null,
+            "result_digest": "f74af4be370022ba6b84e85d70b7e99bb2fd09ccdd77ee44067fb28a53790fdb"
+        },
+        {
+            "episode_idx": 6,
+            "instance_id": 1,
+            "file_idx": 0,
+            "episode_id": 1,
+            "bag": null,
+            "result_digest": "35a3ccdf9b5f084f1525440c6b0e3a77565bd87239cdb2c028c1c37056c3dd53"
+        },
+        {
+            "episode_idx": 7,
+            "instance_id": 1,
+            "file_idx": 0,
+            "episode_id": 2,
+            "bag": null,
+            "result_digest": "ff9aa7c5ec9b48caa6045b3a8649c712061664efc587318d3c8ab71dadcc754d"
+        },
+        {
+            "episode_idx": 8,
+            "instance_id": 1,
+            "file_idx": 0,
+            "episode_id": 3,
+            "bag": null,
+            "result_digest": "e1f13844ec3be953bb33c853f250cc240bb071b542a1867c42b5e732672e2723"
+        },
+        {
+            "episode_idx": 9,
+            "instance_id": 1,
+            "file_idx": 0,
+            "episode_id": 4,
+            "bag": null,
+            "result_digest": "44cb6b97f57b8876cd36325929ca28df6f37c9a9e563855cff6acb0bfb96694b"
+        },
+        {
+            "episode_idx": 10,
+            "instance_id": 2,
+            "file_idx": 0,
+            "episode_id": 0,
+            "bag": null,
+            "result_digest": "ccc6cd9910e9d27ee84cce687ceb0168d91c6b709fb9ba3993ca30c07741a33d"
+        },
+        {
+            "episode_idx": 11,
+            "instance_id": 2,
+            "file_idx": 0,
+            "episode_id": 1,
+            "bag": null,
+            "result_digest": "faa6f2679411dafa3c7a708da92e651760da0b36271f6176af46821c1b40920d"
+        },
+        {
+            "episode_idx": 12,
+            "instance_id": 2,
+            "file_idx": 0,
+            "episode_id": 2,
+            "bag": null,
+            "result_digest": "46e62f502bba86d0853291b51bcdec550b63523231d7a6cbd5133aca99ba8d45"
+        },
+        {
+            "episode_idx": 13,
+            "instance_id": 2,
+            "file_idx": 0,
+            "episode_id": 3,
+            "bag": null,
+            "result_digest": "b4785abeb03ac2778da2f61c9b9a6b4dbb994f364dbb464bdb874bbb8cfda95c"
+        },
+        {
+            "episode_idx": 14,
+            "instance_id": 2,
+            "file_idx": 0,
+            "episode_id": 4,
+            "bag": null,
+            "result_digest": "00415e1a06242636e742c0a3bfa096b301226aafe207d73219281a199c4e2067"
+        },
+        {
+            "episode_idx": 15,
+            "instance_id": 3,
+            "file_idx": 0,
+            "episode_id": 0,
+            "bag": null,
+            "result_digest": "1dcc9a776de321b98e46604b2249ba7fdbd0df99e9c2c59e7d1f1bfc32f441bc"
+        },
+        {
+            "episode_idx": 16,
+            "instance_id": 3,
+            "file_idx": 0,
+            "episode_id": 1,
+            "bag": null,
+            "result_digest": "537e0ef87eeaa590e0b380f45518a4c90f4e78fb4111149bec7f54c5717dbeab"
+        },
+        {
+            "episode_idx": 17,
+            "instance_id": 3,
+            "file_idx": 0,
+            "episode_id": 2,
+            "bag": null,
+            "result_digest": "1cce877cdddbcb80d32c6bcd736d7bb7e7167ba0093fc824d28885750ca8f18c"
+        },
+        {
+            "episode_idx": 18,
+            "instance_id": 3,
+            "file_idx": 0,
+            "episode_id": 3,
+            "bag": null,
+            "result_digest": "46761862a2b14fcd34b660103402178c083418e6df8929d91a55101bfacf6378"
+        },
+        {
+            "episode_idx": 19,
+            "instance_id": 3,
+            "file_idx": 0,
+            "episode_id": 4,
+            "bag": null,
+            "result_digest": "9db8c126564ba5068450d77574cda259e4cd99e6a3331912243c56f9fa3c4bc4"
+        },
+        {
+            "episode_idx": 20,
+            "instance_id": 4,
+            "file_idx": 0,
+            "episode_id": 0,
+            "bag": null,
+            "result_digest": "0618e79be6a8e6a0c893c3c46ac7643bfc4340861ec49001015e6f38904b293c"
+        },
+        {
+            "episode_idx": 21,
+            "instance_id": 4,
+            "file_idx": 0,
+            "episode_id": 1,
+            "bag": null,
+            "result_digest": "dc640756b3daffc23874a17e5b553758f69fb7338d1d2bb3dbd6e052c911bac8"
+        },
+        {
+            "episode_idx": 22,
+            "instance_id": 4,
+            "file_idx": 0,
+            "episode_id": 2,
+            "bag": null,
+            "result_digest": "37558631d862ed53e4863052de87e4b4844621b5478834da3b41ec371230f674"
+        },
+        {
+            "episode_idx": 23,
+            "instance_id": 4,
+            "file_idx": 0,
+            "episode_id": 3,
+            "bag": null,
+            "result_digest": "bbc8b7b31b2ec778129780190d81b18f6750ffa72b643cdc56fabb7c61dcb203"
+        },
+        {
+            "episode_idx": 24,
+            "instance_id": 4,
+            "file_idx": 0,
+            "episode_id": 4,
+            "bag": null,
+            "result_digest": "c477cc1a845542684521f454de4f9daaa614fb4898d1f080f174b445595de8d8"
+        },
+        {
+            "episode_idx": 25,
+            "instance_id": 5,
+            "file_idx": 0,
+            "episode_id": 0,
+            "bag": null,
+            "result_digest": "2bbd37ae79bb37e52a897c91115a8d1e66f819c7da63de90c2f109777cd74400"
+        },
+        {
+            "episode_idx": 26,
+            "instance_id": 5,
+            "file_idx": 0,
+            "episode_id": 1,
+            "bag": null,
+            "result_digest": "3f68381c81dfdabf41e7564b96cb08e29b607c7d7043780c1981eeecaaa7577a"
+        },
+        {
+            "episode_idx": 27,
+            "instance_id": 5,
+            "file_idx": 0,
+            "episode_id": 2,
+            "bag": null,
+            "result_digest": "173ab8d588526159bdc13321f5efccd4a2d1b6261b2501ad015805d8e1fcf29e"
+        },
+        {
+            "episode_idx": 28,
+            "instance_id": 5,
+            "file_idx": 0,
+            "episode_id": 3,
+            "bag": null,
+            "result_digest": "90ab6c417c95ac9fcc5570c9c6a5d973e2bfd4b544327c8f372bbf1dc344521a"
+        },
+        {
+            "episode_idx": 29,
+            "instance_id": 5,
+            "file_idx": 0,
+            "episode_id": 4,
+            "bag": null,
+            "result_digest": "ef26e7f0bf0b3efc94a9f6146404afac427e21b918eb538879d61e2f8173a813"
+        },
+        {
+            "episode_idx": 30,
+            "instance_id": 6,
+            "file_idx": 0,
+            "episode_id": 0,
+            "bag": null,
+            "result_digest": "60f89827a7abadb1714be1e2d51ba5e47949b9b45bf66f3d3abb8ed4155aa15c"
+        },
+        {
+            "episode_idx": 31,
+            "instance_id": 6,
+            "file_idx": 0,
+            "episode_id": 1,
+            "bag": null,
+            "result_digest": "88b80ddd54c93d035699da578bd4232a4af5dbfc1126aba0fcf53fa37295e37c"
+        },
+        {
+            "episode_idx": 32,
+            "instance_id": 6,
+            "file_idx": 0,
+            "episode_id": 2,
+            "bag": null,
+            "result_digest": "1395abb2447df1e49e9c5fe9cb25ada69e7e00f5966bb3369d1127d75e0ec18b"
+        },
+        {
+            "episode_idx": 33,
+            "instance_id": 6,
+            "file_idx": 0,
+            "episode_id": 3,
+            "bag": null,
+            "result_digest": "f6783a12902b5175a7f84a65e03f4945a2e896076a1ca64cae8a6d7660711a4c"
+        },
+        {
+            "episode_idx": 34,
+            "instance_id": 6,
+            "file_idx": 0,
+            "episode_id": 4,
+            "bag": null,
+            "result_digest": "b9291dcc63b91c1eb5c2f8d299fb6fc8ce8f98a1c4aaf83c2704e8ce5bddaa73"
+        },
+        {
+            "episode_idx": 35,
+            "instance_id": 7,
+            "file_idx": 0,
+            "episode_id": 0,
+            "bag": null,
+            "result_digest": "11f5cc3e7604f5d37b0d51b4ed80c1b23122a0ea938ea12b647fd2bd629c5263"
+        },
+        {
+            "episode_idx": 36,
+            "instance_id": 7,
+            "file_idx": 0,
+            "episode_id": 1,
+            "bag": null,
+            "result_digest": "8e0535daf0d86ef811c09ee46f8e8432bd146fdf31ec8c515120d8c9bfee04e6"
+        },
+        {
+            "episode_idx": 37,
+            "instance_id": 7,
+            "file_idx": 0,
+            "episode_id": 2,
+            "bag": null,
+            "result_digest": "05707e611585119d06503ab15911ef1ec45424b3b176aa9c89b54202583ab2f7"
+        },
+        {
+            "episode_idx": 38,
+            "instance_id": 7,
+            "file_idx": 0,
+            "episode_id": 3,
+            "bag": null,
+            "result_digest": "f1817c0ec7c4294fd05a53bba47e8c8a05f8e5c9fee648e9de0f88b21343d2a5"
+        },
+        {
+            "episode_idx": 39,
+            "instance_id": 7,
+            "file_idx": 0,
+            "episode_id": 4,
+            "bag": null,
+            "result_digest": "a75e06d300ae7c3f53af61068f3fa89954cccd949aaa6031b3991dd9c745e5b5"
+        },
+        {
+            "episode_idx": 40,
+            "instance_id": 8,
+            "file_idx": 0,
+            "episode_id": 0,
+            "bag": null,
+            "result_digest": "b2bce7fe9037414a2374cdb71aa95689fe6122f7e1bc649cc13783d2032acfe4"
+        },
+        {
+            "episode_idx": 41,
+            "instance_id": 8,
+            "file_idx": 0,
+            "episode_id": 1,
+            "bag": null,
+            "result_digest": "989f993ac68cf791245a4c7a1c52a8e83e0b2df85090c2f527de5edda712868a"
+        },
+        {
+            "episode_idx": 42,
+            "instance_id": 8,
+            "file_idx": 0,
+            "episode_id": 2,
+            "bag": null,
+            "result_digest": "ebeb72e78f43027654c80bc3ba1ffb5232ee33535569c1e55b4e5246f45da8e1"
+        },
+        {
+            "episode_idx": 43,
+            "instance_id": 8,
+            "file_idx": 0,
+            "episode_id": 3,
+            "bag": null,
+            "result_digest": "d18f968dc513919378f6fbb4d90356cd0fbf533992b6d988dd0f552f0db5455a"
+        },
+        {
+            "episode_idx": 44,
+            "instance_id": 8,
+            "file_idx": 0,
+            "episode_id": 4,
+            "bag": null,
+            "result_digest": "9622724f15b001bd46377472320b7bff0e62a5eebec480158fd21e27643ad295"
+        },
+        {
+            "episode_idx": 45,
+            "instance_id": 9,
+            "file_idx": 0,
+            "episode_id": 0,
+            "bag": null,
+            "result_digest": "8606dd98a2e188f57cdd0141c875510a5d9f8257175cb750cefb22f060530ee2"
+        },
+        {
+            "episode_idx": 46,
+            "instance_id": 9,
+            "file_idx": 0,
+            "episode_id": 1,
+            "bag": null,
+            "result_digest": "94988efea63d5de69de91d8db50f9aac9276c01f166428c10d49c0f82f17c2c0"
+        },
+        {
+            "episode_idx": 47,
+            "instance_id": 9,
+            "file_idx": 0,
+            "episode_id": 2,
+            "bag": null,
+            "result_digest": "4deb7c25ee23dd9c4354f88d334d7485e2e490cfc2cc3aaf1be75fb7ec3a85a8"
+        }
+    ],
+    "skipped": [],
+    "artifacts": null,
+    "task_config": {
+        "generalization": {
+            "material": {
+                "enable": true,
+                "num": 0
+            }
+        },
+        "objects": {
+            "constraints": null,
+            "extra_objects": [],
+            "fix_objects": [],
+            "task_related_objects": []
+        },
+        "problem_instance": 0,
+        "recording_setting": {
+            "camera_list": [
+                "/genie/head_link3/head_front_Camera",
+                "/genie/gripper_l_base_link/Left_Camera",
+                "/genie/gripper_r_base_link/Right_Camera"
+            ],
+            "fps": 30,
+            "num_of_episode": 6
+        },
+        "robot": {
+            "arm": "right",
+            "robot_cfg": "G2_omnipicker.json",
+            "robot_id": "G2",
+            "robot_init_pose": {
+                "workspace_00": {
+                    "position": [
+                        -0.71,
+                        0.0,
+                        0.0
+                    ],
+                    "quaternion": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                "position": [
+                    -0.71,
+                    0.0,
+                    0.0
+                ],
+                "quaternion": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ]
+            }
+        },
+        "scene": {
+            "function_space_objects": {
+                "workspace_00": {
+                    "material_obj_prim": {},
+                    "position": [
+                        -4.03,
+                        -0.032,
+                        0.80621
+                    ],
+                    "quaternion": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "size": [
+                        0,
+                        0,
+                        0
+                    ]
+                },
+                "workspace_00_extra": {
+                    "position": [
+                        -4.56,
+                        0.01,
+                        1.12314
+                    ],
+                    "quaternion": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "size": [
+                        0,
+                        0,
+                        0
+                    ]
+                },
+                "workspace_00_ground": {
+                    "position": [
+                        -4,
+                        -0.07,
+                        0.5
+                    ],
+                    "quaternion": [
+                        1.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "size": [
+                        0.9,
+                        1,
+                        1
+                    ]
+                }
+            },
+            "scene_id": "gm_supermarket_01/workspace_00",
+            "scene_info_dir": "/background/home/home_b_aligned/",
+            "scene_usd": "/background/home/home_b_aligned/background.usda"
+        },
+        "stages": [
+            {
+                "action": "pick",
+                "active": {
+                    "object_id": "gripper",
+                    "primitive": null
+                },
+                "extra_params": {
+                    "pick_up_direction": "x",
+                    "pick_up_distance": 0.12
+                },
+                "passive": {
+                    "object_id": "",
+                    "primitive": null
+                }
+            }
+        ],
+        "task": "table_task_1_g2_op",
+        "specific_task_name": "table_task_1_g2_op",
+        "sub_task_name": "pick_block_color",
+        "language_perturbation": false,
+        "language_perturbation_config": "",
+        "robot_cfg": "G2_omnipicker"
+    },
+    "task_files": [
+        {
+            "name": "table_task_1_g2_op_0.json",
+            "sha256": "5c88fa2b3b8fe1b142345dbce576ce1dc1e71024a961633c7704e95e6776938d"
+        }
+    ]
+}

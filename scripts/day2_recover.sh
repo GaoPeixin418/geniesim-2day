@@ -17,7 +17,8 @@ su - gpu -c 'cd /data/genie_sim && bash /data/day1_smoke.sh up' || exit 1
 echo "[3/4] 启动 pi0.5 推理服务（8999 端口）"
 su - gpu -c 'bash /data/start_infer_agent.sh start'
 ok=0
-for i in $(seq 1 24); do
+# pi0.5 加载实测 ~4 分钟（checkpoint 6.2GiB restore 32s + JAX 编译），等 6 分钟兜底
+for i in $(seq 1 36); do
   if docker exec geniesim4 bash -lc "$CCLI benchmark check-inference --infer-host=127.0.0.1:8999" >/dev/null 2>&1; then
     echo "[+] check-inference PASS"; ok=1; break
   fi

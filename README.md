@@ -2,8 +2,18 @@
 
 基于智元 [Genie Sim 3.0](https://github.com/AgibotTech/genie_sim) 开源栈，搭建「Benchmark 自动评测 → 扰动消融 → 后训练接口」的可复现实验链路。
 
-> **当前状态：Day 1（2026-12-17）评测全链路已跑通——假策略冒烟完成 100 episode，评分树、分步得分、episode 统计全部落盘（见 `experiments/day1_smoke_fake_policy/`）。假策略得分 0 是预期（验证管道而非模型能力）；真基线策略评测在 Day 2 进行。**
+> **当前状态：Day 2（2026-12-18）真实基线评测完成——官方 π0.5 checkpoint（`instruction_and_robust_pi05`）在 `g2op_if_pick_block_color` 上 100 episode 完整跑完，任务均分 0.885（78/100 成功）。评分树诊断：瓶颈在抓取步（Follow 0.99 / PickUpOnGripper 0.78），且左臂（0.81）显著弱于右臂（0.96）。评测中途经历一次实例关机，48/100 断点后续跑完成，验证了 checkpoint-resume 工作流。详见 `experiments/day2_real_policy_pi05/`。**
 > 所有量化结果标注真实运行条件，未完成的内容不会写进简历。
+
+## Day 2 实测结果（2026-12-18，同一实例）
+
+| 项 | 值 |
+|---|---|
+| 策略 | ACoT-VLA π0.5（`instruction_and_robust_pi05`，6.2GiB，JAX/orbax 恢复 32s，单次推理 ~100ms，显存 6.8GB） |
+| 任务均分 | **0.885**（100 episode，78 成功 / 22 失败 / 0 invalid） |
+| 分步得分 | Follow 0.99 / PickUpOnGripper 0.78 → 瓶颈在抓取 |
+| 左臂 vs 右臂 | 0.81 vs 0.96（左臂滑脱型失败：`z_diff=0.0000 need >0.02`） |
+| 断点续跑 | 关机中断 48/100 → `scripts/day2_recover.sh` 一键恢复 → 100/100 完成（PITFALLS P1-3 记录恢复踩坑） |
 
 ## Day 1 实测进度（2026-12-17，闪电算力 RTX 4090/24G Ubuntu 22.04，driver 580.119.02）
 
@@ -14,26 +24,14 @@
 | g2op_if 资产 | ✅ | 6.5GB / 1137 文件（选择性下载，非全量），`geniesim_assets` 4.0.0 已装 |
 | geniesim4 镜像 | ✅ | 本地构建成功，48.1GB，Python 3.12.3（Docker Hub 被 CDN reset，改走 NGC daocloud 基底 + 阿里云 apt/pip 源，见 PITFALLS P0-6/P0-11） |
 | 容器启动 | ✅ | 以非 root `gpu` 用户启动，`GENIESIM_READY` 24 秒（root 起容器会触发 entrypoint remap 冲突，见 P0-12） |
-| peer 包 benchmark / ros | ⏳ | 关机前发现缺 `geniesim_benchmark`、`geniesim_ros`，安装被自动关机打断 |
-| colcon 构建 / fake server / 冒烟 | ⏳ | Day 2 续跑 |
+| peer 包 benchmark / ros | ✅ | Day1 深夜补齐（modelscope 冲突破坏 typing_extensions，钉回 4.12.2，见 P1-2） |
+| colcon 构建 / fake server / 冒烟 | ✅ | 100 episode 全链路验证通过（`experiments/day1_smoke_fake_policy/`） |
 
-**Day 2 恢复步骤**（所有状态在 /data 持久盘，开机 10 分钟内续跑）：
+**开机恢复**（所有状态在 /data 持久盘，开机后一条命令）：
 
 ```bash
-# 1. 开机后（fstab 已配置 /data 自动挂载），启动容器服务
-sudo systemctl start containerd docker
-
-# 2. 补齐两个 peer 包（关机前被打断的一步）
-python3 -m pip install -e /data/genie_sim/source/geniesim_benchmark
-python3 -m pip install -e /data/genie_sim/source/geniesim_ros
-
-# 3. 重启容器（镜像在本地，容器需重建；以 gpu 用户执行）
-su - gpu -c 'cd /data/genie_sim && bash /data/day1_smoke.sh up'
-
-# 4. 依次续跑：colcon 构建 → fake 推理服务 → 单任务冒烟
-su - gpu -c 'cd /data/genie_sim && bash /data/day1_smoke.sh prep'
-su - gpu -c 'cd /data/genie_sim && bash /data/day1_smoke.sh fake'
-su - gpu -c 'cd /data/genie_sim && bash /data/day1_smoke.sh run'
+# 宿主机 root 执行：清 stale lock -> 起/复用容器 -> 起 π0.5 推理服务 -> check-inference -> 断点续跑
+bash /data/day2_recover.sh    # 仓库内副本：scripts/day2_recover.sh
 ```
 
 ## 为什么做这个
