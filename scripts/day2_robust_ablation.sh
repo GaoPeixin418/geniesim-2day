@@ -19,6 +19,15 @@ docker exec geniesim4 bash -lc "$CCLI benchmark check-inference --infer-host=127
 
 echo "[2/3] 逐维度评测"
 for T in $TASKS; do
+  # PITFALLS P1-5：backgen 需要 background/room/room_2/background.usda，
+  # 该文件不在 g2op_if 资产闭包内（HDR 贴图在 ≠ 背景场景 USD 在）。缺则 fail-fast，别白跑 16 分钟。
+  if [ "$T" = "g2op_robust_backgen_pick_block_color" ] && \
+     [ ! -f /data/assets/background/room/room_2/background.usda ]; then
+    echo "[!] 跳过 backgen：缺 /geniesim_assets/background/room/room_2/background.usda（见 PITFALLS P1-5）"
+    echo "    补齐：为 backgen 单独准备资产目录并下载（不要在绑定 g2op_if release 的 /data/assets 上混装），"
+    echo "    再把 background/room/ 挂到容器可见路径，然后单独重跑本维度的评测命令。"
+    continue
+  fi
   echo "===== RUN $T ($(date +%H:%M:%S)) ====="
   su - gpu -c "docker exec geniesim4 bash -lc '
     source /opt/ros/jazzy/setup.bash

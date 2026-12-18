@@ -105,8 +105,16 @@
 - **现象**：① `geniesim assets download g2op_robust` 直接报 `the following arguments are required: --dest`（昨天能跑是因为当时带了 --dest；且命令 `| tail -3` 把报错刷掉、脚本又没开 `set -e`，失败被静默吞掉）；② 补 `--dest /data/assets` 后报 `Destination belongs to a different release; choose another directory`，exit=1。
 - **排查顺序**：读 `download --help` 确认 --dest 语义 → 怀疑目录被 g2op_if 占用 → 读 `/data/assets/.geniesim-assets.json`（release 清单：selectors=["g2op_if"]、revision、每个文件的 sha256）→ 对比 `assets plan g2op_robust` 的输出发现两边是**同一 revision dfa58643、文件数 1137 vs 1138、73 张 HDR 背景两边都有**。
 - **真凶**：CLI 把资产目录和「selector 集合的 release」绑定（release_id 由 selectors 算出），防止不同套件混装出版本错乱；而 robust 套件和 if 套件在该 revision 下资产闭包几乎相同，robust 各维度（含 backgen 的 HDR 背景）直接复用现有 /data/assets 即可。
-- **修复**：不下载，`day2_robust_ablation.sh` 的 step 0 改为说明性日志。posegen 实跑验证通过。
-- **可复用规律**：遇到「different release」类报错先读目录里的 manifest 文件（`.geniesim-assets.json`），对比 plan 输出的 revision/文件清单再决定动不动；另外 **`cmd | tail -n` 会掩盖退出码**，关键步骤要么 `set -o pipefail`+显式判 rc，要么先落日志再 tail。
+- **修复**：不下载，`day2_robust_ablation.sh` 的 step 0 改为说明性日志。posegen / camposgen / instructgen / camqualgen 四维实跑验证通过。
+- **⚠️ 边界更正（见 P1-5）**：当时推断「含 backgen 的 HDR 背景也复用即可」是错的——HDR 贴图确实在，但 backgen 需要的是**背景场景 USD**（`background/room/room_2/background.usda`），不在 if 闭包内。文件清单差 1 个文件，恰好就是它。
+- **可复用规律**：遇到「different release」类报错先读目录里的 manifest 文件（`.geniesim-assets.json`），对比 plan 输出的 revision/文件清单再决定动不动；另外 **`cmd | tail -n` 会掩盖退出码**，关键步骤要么 `set -o pipefail`+显式判 rc，要么先落日志再 tail。**「文件清单几乎一样」不等于「运行时依赖齐全」**，差的那 1 个文件可能就是某个维度独占的场景资源。
+
+### P1-5 backgen 崩溃：背景场景 USD 不在资产闭包内（P1-4 结论的边界）
+- **现象**：五维消融前四维全部 `run_complete=True`，只有 `g2op_robust_backgen_pick_block_color` 在场景初始化阶段崩溃、无结果文件；日志末尾 `FileNotFoundError: The usd file at path /geniesim_assets/background/room/room_2/background.usda provided wasn't found`。
+- **排查顺序**：`tail` 日志定位到 `api_core._add_background_reference → add_reference_to_stage` → 回查 `/data/assets/background/` 只有 `common/ home/ ipc_assets/`，全目录 `find -name 'background.usd*'` 只找到 `home/home_b_aligned/background.usda` → 确认容器挂载 `/data/assets → /geniesim_assets`，路径确实缺 → grep 配置文件发现背景场景路径不在 yaml 里（由任务代码在运行时按 seed 选取），所以配置层面无法预检。
+- **真凶**：P1-4 用「文件数 1137 vs 1138、73 张 HDR 两边都有」推断 robust 全维度可复用 if 资产，但 **HDR 贴图 ≠ 背景场景 USD**：backgen 需要 `background/room/room_2/` 这一整套 room 场景（.usda + 依赖），if 基线根本不加载背景场景，自然不在其 release 闭包里。
+- **修复/规避**：`day2_robust_ablation.sh` 对 backgen 加前置文件检查，缺文件则明确打印原因并 `continue`，避免白跑 16 分钟后崩溃；补齐路径是给 backgen 单独准备资产目录（不可在绑定 g2op_if release 的 `/data/assets` 上混装），下载后挂到 `/geniesim_assets/background/room/`，再单独重跑该维度。**本次未补跑，backgen 记为未完成，不编造数值。**
+- **可复用规律**：消融脚本里**每个维度都要做前置依赖检查**（尤其是只有该维度才加载的资源），失败要 fail-fast 且给出可执行的补齐路径；用「资产清单相似度」做复用判断时必须核对**运行时实际 open 的文件路径**，而不是只看文件数量和类别统计。
 
 ### P1-1 首次冒烟：物理初始化 120s 超时（冷启动 warmup 未完成）
 - **现象**：`benchmark run` 场景加载成功、`evaluate_ret_00.json` 已生成，但 2 分 40 秒后 `run_on_render_loop timed out after 120s for APICore._collect_init_physics: retired_before_start`，episode 中止、结果文件被清理。

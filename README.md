@@ -2,7 +2,7 @@
 
 基于智元 [Genie Sim 3.0](https://github.com/AgibotTech/genie_sim) 开源栈，搭建「Benchmark 自动评测 → 扰动消融 → 后训练接口」的可复现实验链路。
 
-> **当前状态：Day 2（2026-12-18）真实基线评测完成——官方 π0.5 checkpoint（`instruction_and_robust_pi05`）在 `g2op_if_pick_block_color` 上 100 episode 完整跑完，任务均分 0.885（78/100 成功）。评分树诊断：瓶颈在抓取步（Follow 0.99 / PickUpOnGripper 0.78），且左臂（0.81）显著弱于右臂（0.96）。评测中途经历一次实例关机，48/100 断点后续跑完成，验证了 checkpoint-resume 工作流。详见 `experiments/day2_real_policy_pi05/`。**
+> **当前状态：Day 2（2026-12-18）评测闭环已跑通全链条——官方 π0.5 checkpoint（`instruction_and_robust_pi05`）在 `g2op_if_pick_block_color` 上 100 episode 完整跑完，任务均分 0.885（78/100 成功）；随后完成 robust 套件四维扰动消融，量化出「相机位置 −45.8% / 物体姿态 −40.1% / 画质 −30.0% / 指令改写 −1.7%」的衰减曲线，把基线评分树诊断出的抓取短板进一步定位到感知—抓取链路。评测中途经历一次实例关机，48/100 断点后续跑完成，验证了 checkpoint-resume 工作流。详见 `experiments/day2_real_policy_pi05/` 与 `experiments/day2_robust_ablation/`。**
 > 所有量化结果标注真实运行条件，未完成的内容不会写进简历。
 
 ## Day 2 实测结果（2026-12-18，同一实例）
@@ -14,6 +14,20 @@
 | 分步得分 | Follow 0.99 / PickUpOnGripper 0.78 → 瓶颈在抓取 |
 | 左臂 vs 右臂 | 0.81 vs 0.96（左臂滑脱型失败：`z_diff=0.0000 need >0.02`） |
 | 断点续跑 | 关机中断 48/100 → `scripts/day2_recover.sh` 一键恢复 → 100/100 完成（PITFALLS P1-3 记录恢复踩坑） |
+
+### Robust 扰动消融（同 checkpoint、同任务、唯一变量为扰动维度）
+
+| 维度 | 均分（基线 0.885） | 衰减 | 成功率（基线 78%） | Follow / PickUp |
+|---|---|---|---|---|
+| instructgen 指令改写 | 0.87 | −1.7% | 76% | 0.98 / 0.76 |
+| camqualgen 相机画质 | 0.62 | −30.0% | 36% | 0.88 / 0.36 |
+| posegen 物体姿态 | 0.53 | −40.1% | 32% | 0.74 / 0.32 |
+| camposgen 相机位置 | **0.48** | **−45.8%** | 22% | 0.74 / 0.22 |
+| backgen 背景 | — | — | — | 未产出：缺 `background/room/room_2/background.usda`（P1-5） |
+
+**核心结论**：语言泛化稳健，感知—抓取链路脆弱；每个掉分维度的 PickUp 跌幅都远大于 Follow，
+与基线「抓取是瓶颈、左臂滑脱型失败」互为印证 → 干预应放在感知侧数据增强（随机相机位姿、
+物体 SE(3) 扰动、图像退化），而非扩大语言指令覆盖。详见 `experiments/day2_robust_ablation/README.md`。
 
 ## Day 1 实测进度（2026-12-17，闪电算力 RTX 4090/24G Ubuntu 22.04，driver 580.119.02）
 
