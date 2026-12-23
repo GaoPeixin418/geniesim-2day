@@ -25,3 +25,6 @@ experiments/visuals/raw/
 
 # 仿真运行产生的大目录，单独忽略，不整体忽略 experiments/
 experiments/raw_rosbags/
+
+# 拉回时的临时副本，已重组到 <dim>/ 子目录
+experiments/day2_robust_ablation/raw/

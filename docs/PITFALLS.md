@@ -116,6 +116,18 @@
 - **修复/规避**：`day2_robust_ablation.sh` 对 backgen 加前置文件检查，缺文件则明确打印原因并 `continue`，避免白跑 16 分钟后崩溃；补齐路径是给 backgen 单独准备资产目录（不可在绑定 g2op_if release 的 `/data/assets` 上混装），下载后挂到 `/geniesim_assets/background/room/`，再单独重跑该维度。**本次未补跑，backgen 记为未完成，不编造数值。**
 - **可复用规律**：消融脚本里**每个维度都要做前置依赖检查**（尤其是只有该维度才加载的资源），失败要 fail-fast 且给出可执行的补齐路径；用「资产清单相似度」做复用判断时必须核对**运行时实际 open 的文件路径**，而不是只看文件数量和类别统计。
 
+### P1-6 `benchmark.record` 是遗留标志，不打开录制（2026-12-23 补拍实测）
+- **现象**：为拿真实运行画面，`--benchmark.record=true --app.headless=true` 跑 1 episode（8m57s，exit=0），但 `output/benchmark` 与全盘近期媒体文件均为 0，脚本报「无新增媒体文件」。日志显示 `--app/renderer/resolution/width=1280`、渲染分辨率被压到 320×200、`omni.kit.renderer.capture` 与 `omni.videoencoding` 扩展都启动了，看似具备录制能力却什么都没写。
+- **排查顺序**：读 `config/params.py` → 发现 `BenchmarkConfig.record` 注释明确写 `Legacy compatibility flag; recordings no longer contain replay state`，而真正开关是 `AppConfig.record_img` / `AppConfig.record_video` → grep 使用点定位 `api_core.py:167-168`（`self.record_images = config.app.record_img`）与 `task_benchmark.py:557`（`args.record` 只控制 `concat_recordings`）→ 读 `system_utils.recording_output_path()` 得到产物根目录是 `$SIM_REPO_ROOT/output/recording_data`，不是 `output/benchmark` → 读 `local_recorder.py:407` 得到产物格式是 `{cname}.webm`，且最终可经 `--benchmark.record_video_dir` 搬到指定目录。
+- **真凶**：**两个独立错误叠加**——① 用错开关：`benchmark.record` 只管收尾 concat，实际写视频由 `app.record_video` / `app.record_img` 控制；② 找错地方和格式：录制产物在 `output/recording_data/<sub_task>/recording_*/video/*.webm`，补拍脚本只在 `output/benchmark` 下找 png/jpg/mp4，即使录到了也发现不了。
+- **修复**：补拍命令改为 `--benchmark.record=true --benchmark.record_video_dir=/workspace/output/visuals_video --app.record_video=true`；脚本 `SRC` 改为 `/data/genie_sim/output`（覆盖 recording_data 与 benchmark），`MEDIA` 加 `*.webm`，视频归 `videos/` 并用 ffmpeg 抽时间线帧；`day3_backgen_only.sh` 的资产前置检查保留 P1-5 的 fail-fast。
+- **可复用规律**：**配置字段的语义以 dataclass 注释和赋值点为准，不要按名字猜**；「legacy compatibility flag」这类注释是明确的停用信号。其次，探测式脚本的搜索根必须覆盖平台自己声明的输出路径（读 `*_output_path()` 之类的工具函数），产物格式要从写文件的那行代码确认，而不是枚举常见扩展名。
+
+### P1-5 后续（2026-12-23）：backgen 资产补齐路径
+- `geniesim assets plan g2op_robust_backgen` 显示 837 文件 / 5.74 GiB unique，确认 P1-4 的「闭包几乎相同」推断对 backgen 不成立。
+- 用 `geniesim assets download g2op_robust_backgen --dest /data/assets_backgen` 单开目录（不混装到绑定 g2op_if release 的 `/data/assets`，7m10s，837/837 验证通过），再 `cp -rn /data/assets_backgen/background/room /data/assets/background/` 只补缺失的 room 场景；容器内 `/geniesim_assets/background/room/room_2/background.usda` 已可见。
+- **可复用规律**：release 绑定限制的是 CLI 的 download 命令，不限制手工按文件补；「按需补齐单个缺失子树」比整目录替换安全，且不动原 manifest。
+
 ### P1-1 首次冒烟：物理初始化 120s 超时（冷启动 warmup 未完成）
 - **现象**：`benchmark run` 场景加载成功、`evaluate_ret_00.json` 已生成，但 2 分 40 秒后 `run_on_render_loop timed out after 120s for APICore._collect_init_physics: retired_before_start`，episode 中止、结果文件被清理。
 - **排查顺序**：评测日志逐行看时间线 → 发现 `[Physics Callback] 0.02 Hz`（应为 30Hz），1 分钟后才爬到 1.08 Hz → fake server 日志确认**评测期间一次都没被调用**（唯一连接是 check-inference 探活）→ 说明卡在物理 warmup，不是推理协议问题。
