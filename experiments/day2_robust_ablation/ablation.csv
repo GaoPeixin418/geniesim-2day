@@ -1,4 +1,18 @@
 suite,file,metric,value,status
+backgen,evaluate_ret_00.json,instruction::Left arm picks up red block on the table,0.6666,ok
+backgen,evaluate_ret_00.json,instruction::Left arm picks up yellow block on the table,0.7,ok
+backgen,evaluate_ret_00.json,instruction::Right arm picks up blue block on the table,0.75,ok
+backgen,evaluate_ret_00.json,instruction::Right arm picks up green block on the table,1.0,ok
+backgen,evaluate_ret_00.json,instruction::Left arm picks up purple block on the table,0.8334,ok
+backgen,evaluate_ret_00.json,instruction::Left arm picks up blue block on the table,0.75,ok
+backgen,evaluate_ret_00.json,instruction::Right arm picks up purple block on the table,1.0,ok
+backgen,evaluate_ret_00.json,instruction::Right arm picks up yellow block on the table,1.0,ok
+backgen,evaluate_ret_00.json,instruction::Left arm picks up green block on the table,1.0,ok
+backgen,evaluate_ret_00.json,instruction::Right arm picks up red block on the table,1.0,ok
+backgen,evaluate_ret_00.json,step::Follow,1.0,ok
+backgen,evaluate_ret_00.json,step::PickUpOnGripper,0.72,ok
+backgen,evaluate_ret_00.json,task_average,0.86,ok
+backgen,evaluate_ret_00.json,episode_counts,,attempted=50 completed=36 failed=14
 camposgen,evaluate_ret_00.json,instruction::Left arm picks up red block on the table,0.1666,ok
 camposgen,evaluate_ret_00.json,instruction::Left arm picks up yellow block on the table,0.5,ok
 camposgen,evaluate_ret_00.json,instruction::Right arm picks up blue block on the table,0.625,ok

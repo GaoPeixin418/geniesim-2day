@@ -2,7 +2,16 @@
 
 基于智元 [Genie Sim 3.0](https://github.com/AgibotTech/genie_sim) 开源栈，搭建「Benchmark 自动评测 → 扰动消融 → 后训练接口」的可复现实验链路。
 
-> **当前状态：Day 2（2026-12-18）评测闭环已跑通全链条——官方 π0.5 checkpoint（`instruction_and_robust_pi05`）在 `g2op_if_pick_block_color` 上 100 episode 完整跑完，任务均分 0.885（78/100 成功）；随后完成 robust 套件四维扰动消融，量化出「相机位置 −45.8% / 物体姿态 −40.1% / 画质 −30.0% / 指令改写 −1.7%」的衰减曲线，把基线评分树诊断出的抓取短板进一步定位到感知—抓取链路。评测中途经历一次实例关机，48/100 断点后续跑完成，验证了 checkpoint-resume 工作流。详见 `experiments/day2_real_policy_pi05/` 与 `experiments/day2_robust_ablation/`。**
+> **当前状态：项目交付已完整收官（12-18 主线 + 12-23 补齐）——官方 π0.5 checkpoint
+> （`instruction_and_robust_pi05`）在 `g2op_if_pick_block_color` 上 100 episode 完整跑完，
+> 任务均分 0.885（78/100 成功）；robust 套件**五维扰动消融全部完成**（各 50 ep），
+> 量化出「相机位置 −45.8% / 物体姿态 −40.1% / 画质 −30.0% / 背景 −2.8% / 指令改写 −1.7%」
+> 的衰减曲线，并用按指令变体打分发现左右臂差距随衰减放大（0.100 → 0.342），
+> 把基线评分树诊断出的抓取短板进一步定位到感知—抓取链路。
+> 12-23 还补齐了**三个相机视角的真实运行录制**（`experiments/visuals/gallery.html`）。
+> 评测中途经历一次实例关机，48/100 断点后续跑完成，验证了 checkpoint-resume 工作流。
+> 详见 `docs/TECHNICAL_REPORT.md`、`experiments/day2_real_policy_pi05/`、
+> `experiments/day2_robust_ablation/` 与 `experiments/visuals/`。**
 > 所有量化结果标注真实运行条件，未完成的内容不会写进简历。
 
 ## Day 2 实测结果（2026-12-18，同一实例）
@@ -17,17 +26,24 @@
 
 ### Robust 扰动消融（同 checkpoint、同任务、唯一变量为扰动维度）
 
+**五维全部完成、各 50 episode、`run_complete=True`、`invalid=0`**：
+
 | 维度 | 均分（基线 0.885） | 衰减 | 成功率（基线 78%） | Follow / PickUp |
 |---|---|---|---|---|
 | instructgen 指令改写 | 0.87 | −1.7% | 76% | 0.98 / 0.76 |
+| backgen 背景 | 0.86 | −2.8% | 72% | 1.00 / 0.72 |
 | camqualgen 相机画质 | 0.62 | −30.0% | 36% | 0.88 / 0.36 |
 | posegen 物体姿态 | 0.53 | −40.1% | 32% | 0.74 / 0.32 |
 | camposgen 相机位置 | **0.48** | **−45.8%** | 22% | 0.74 / 0.22 |
-| backgen 背景 | — | — | — | 未产出：缺 `background/room/room_2/background.usda`（P1-5） |
 
-**核心结论**：语言泛化稳健，感知—抓取链路脆弱；每个掉分维度的 PickUp 跌幅都远大于 Follow，
-与基线「抓取是瓶颈、左臂滑脱型失败」互为印证 → 干预应放在感知侧数据增强（随机相机位姿、
-物体 SE(3) 扰动、图像退化），而非扩大语言指令覆盖。详见 `experiments/day2_robust_ablation/README.md`。
+**核心结论**：语言与外观（措辞/背景纹理）泛化稳健，几何/传感器（相机位姿、物体姿态、画质）
+泛化脆弱；每个掉分维度的 PickUp 跌幅都远大于 Follow，与基线「抓取是瓶颈、左臂滑脱型失败」
+互为印证 → 干预应放在感知侧数据增强（随机相机位姿、物体 SE(3) 扰动、图像退化），
+而非扩大语言指令覆盖。原始 JSON 还显示**左右臂差距随衰减强度放大**（0.100 → 0.342），
+即扰动优先击穿本来就弱的左臂。详见 `experiments/day2_robust_ablation/README.md`。
+
+> backgen 于 2026-12-23 补齐（补背景场景 USD 后单跑，见 PITFALLS P1-5）；
+> 与 12-18 四维属同协议、不同运行日。
 
 ## Day 1 实测进度（2026-12-17，闪电算力 RTX 4090/24G Ubuntu 22.04，driver 580.119.02）
 

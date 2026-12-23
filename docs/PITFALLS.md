@@ -113,7 +113,10 @@
 - **现象**：五维消融前四维全部 `run_complete=True`，只有 `g2op_robust_backgen_pick_block_color` 在场景初始化阶段崩溃、无结果文件；日志末尾 `FileNotFoundError: The usd file at path /geniesim_assets/background/room/room_2/background.usda provided wasn't found`。
 - **排查顺序**：`tail` 日志定位到 `api_core._add_background_reference → add_reference_to_stage` → 回查 `/data/assets/background/` 只有 `common/ home/ ipc_assets/`，全目录 `find -name 'background.usd*'` 只找到 `home/home_b_aligned/background.usda` → 确认容器挂载 `/data/assets → /geniesim_assets`，路径确实缺 → grep 配置文件发现背景场景路径不在 yaml 里（由任务代码在运行时按 seed 选取），所以配置层面无法预检。
 - **真凶**：P1-4 用「文件数 1137 vs 1138、73 张 HDR 两边都有」推断 robust 全维度可复用 if 资产，但 **HDR 贴图 ≠ 背景场景 USD**：backgen 需要 `background/room/room_2/` 这一整套 room 场景（.usda + 依赖），if 基线根本不加载背景场景，自然不在其 release 闭包里。
-- **修复/规避**：`day2_robust_ablation.sh` 对 backgen 加前置文件检查，缺文件则明确打印原因并 `continue`，避免白跑 16 分钟后崩溃；补齐路径是给 backgen 单独准备资产目录（不可在绑定 g2op_if release 的 `/data/assets` 上混装），下载后挂到 `/geniesim_assets/background/room/`，再单独重跑该维度。**本次未补跑，backgen 记为未完成，不编造数值。**
+- **修复/规避（12-18）→ 补齐（12-23）**：先给 `day2_robust_ablation.sh` 加前置文件检查，
+  缺文件则明确打印原因并 `continue`，避免白跑 16 分钟后崩溃；当时 backgen 记为未完成、不编造数值。
+  12-23 按下方「P1-5 后续」补齐资产后由 `day3_backgen_only.sh` 单跑成功（50 episode，626s，
+  avg 0.86 / 36 成功 / Follow 1.0 / PickUp 0.72），**五维消融至此完整**。
 - **可复用规律**：消融脚本里**每个维度都要做前置依赖检查**（尤其是只有该维度才加载的资源），失败要 fail-fast 且给出可执行的补齐路径；用「资产清单相似度」做复用判断时必须核对**运行时实际 open 的文件路径**，而不是只看文件数量和类别统计。
 
 ### P1-6 `benchmark.record` 是遗留标志，不打开录制（2026-12-23 补拍实测）
