@@ -1,9 +1,11 @@
 # Day 2 · Robust 五维扰动消融（π0.5）
 
-> **数据来源声明**：本表数值来自云端运行日志 `/data/logs/robust_<task>.log` 及
-> `scripts/day2_robust_ablation.sh` 内嵌的 `statistics` 打印（脚本第 31–41 行，直接读
-> `evaluate_ret_00.json` 的 `statistics`）。**原始 JSON 仍在 `/data` 持久盘、实例关机未拉回**，
-> 开机后需 pull 回填并用 `scripts/analyze_results.py` 复核。见文末「待回填项」。
+> **数据来源（2026-12-23 已闭环）**：本表数值最初来自云端运行日志
+> `/data/logs/robust_<task>.log` 及 `scripts/day2_robust_ablation.sh` 内嵌的 `statistics` 打印。
+> 2026-12-23 实例开机后，四个原始 `evaluate_ret_00.json` 已拉回本地
+> `experiments/day2_robust_ablation/<dim>/`，并用 `scripts/analyze_results.py` 复核：
+> `average` / `episode_counts` / 分步得分**与日志逐项一致**（见 `ablation.csv` / `ablation.md`）。
+> 原始 JSON 还额外提供按指令变体的左右臂拆分，支撑下方「不对称放大」结论。
 
 ## 实验设计
 
@@ -63,9 +65,23 @@ PITFALLS P1-4 的「robust 复用 if 资产」结论对前四维成立，对 **b
 `/data/assets` 上混装），下载后把 `background/room/room_2/background.usda` 挂到容器可见路径，
 再单独重跑该维度。
 
+## 不对称放大（原始 JSON 复核后新增）
+
+把每个维度的 `statistics.scores` 按指令变体拆成左右臂，差距随扰动强度单调放大：
+
+| 维度 | 左臂 | 右臂 | 差距 |
+|---|---|---|---|
+| instructgen | 0.821 | 0.921 | 0.100 |
+| camqualgen | 0.558 | 0.690 | 0.132 |
+| posegen | 0.423 | 0.657 | 0.233 |
+| camposgen | 0.317 | 0.658 | **0.342** |
+
+基线差距仅 0.15（0.96 vs 0.81）。说明扰动**不是均匀拉低全部分数，而是优先击穿本来就弱的左臂**，
+与「放大同一抓取短板」的判断一致。数据来自 `ablation.md` 的按指令变体表。
+
 ## 待回填项
 
-- [ ] 开机后 pull 四个 `evaluate_ret_00.json` 到本目录
-- [ ] 运行 `python scripts/analyze_results.py --roots experiments/day2_robust_ablation --out experiments/day2_robust_ablation`，用脚本生成的 `ablation.csv` / `ablation.md` 复核本表
-- [ ] 补跑 backgen（需先补背景资产）
-- [ ] 汇总进最终技术报告
+- [x] 开机后 pull 四个 `evaluate_ret_00.json`（2026-12-23 完成，落在 `<dim>/` 子目录）
+- [x] 运行 `analyze_results.py` 复核并生成 `ablation.csv` / `ablation.md`（逐项一致）
+- [ ] 补跑 backgen（需先补背景场景 USD；资产正在下载到 `/data/assets_backgen`）
+- [x] 汇总进最终技术报告
