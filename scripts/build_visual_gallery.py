@@ -9,6 +9,9 @@
 - 每张图配「同一次运行」的日志文本片段作为证据说明，不生成任何示意图。
 - gallery.html 是纯静态单页，无外部依赖，可直接用 present_files 打开。
 
+若宿主没有 ffmpeg、只拿到 .webm，脚本会调用本机 ffmpeg 从视频抽时间线帧
+（真实渲染帧，不是生成图），并保留视频原件在 selected/ 供直接播放。
+
 用法：
     python scripts/build_visual_gallery.py --src /path/to/visuals
 """
@@ -17,9 +20,22 @@ from __future__ import annotations
 import argparse
 import html
 import shutil
+import subprocess
 from pathlib import Path
 
 IMG_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif")
+VID_EXT = (".webm", ".mp4", ".avi")
+
+
+def ffmpeg_exe() -> str | None:
+    """系统 ffmpeg 优先，回退到 imageio-ffmpeg 自带的静态二进制。"""
+    if shutil.which("ffmpeg"):
+        return "ffmpeg"
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except ImportError:
+        return None
 
 
 def main():
@@ -40,8 +56,35 @@ def main():
             n = min(12, len(allf))
             idx = [round(i * (len(allf) - 1) / (n - 1)) for i in range(n)] if n > 1 else [0]
             frames = [allf[i] for i in idx]
-    if not frames:
-        print("[-] 没有任何真实帧，画廊不生成（不用生成图冒充）")
+
+    # 没有图片帧时，从真实录制的 .webm 抽时间线帧（本机 ffmpeg）
+    vids = sorted(p for p in (src / "videos").rglob("*") if p.suffix.lower() in VID_EXT)
+    if not frames and vids:
+        ff = ffmpeg_exe()
+        print(f"[=] 找到 {len(vids)} 段真实录制视频，ffmpeg={ff}")
+        if ff:
+            for v in vids[:3]:
+                stem = v.stem
+                out_pat = out / "selected" / f"{stem}_%02d.png"
+                try:
+                    subprocess.run([ff, "-y", "-i", str(v), "-vf",
+                                    "fps=1/10,scale=640:-1", str(out_pat)],
+                                   check=True, capture_output=True, timeout=180)
+                except (FileNotFoundError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
+                    print(f"[warn] ffmpeg 抽帧失败 ({e})；视频原件仍保留")
+        else:
+            print("[warn] 无 ffmpeg，跳过抽帧；视频原件仍保留")
+        frames = sorted(p for p in (src / "selected").glob("*") if p.suffix.lower() in IMG_EXT)
+        frames += sorted(p for p in (out / "selected").glob("*_*.png"))
+
+    # 视频原件也放进输出目录，便于直接播放
+    for v in vids[:3]:
+        dst = out / "selected" / v.name
+        if v.resolve() != dst.resolve():
+            shutil.copy(v, dst)
+
+    if not frames and not vids:
+        print("[-] 没有任何真实帧或视频，画廊不生成（不用生成图冒充）")
         return
 
     kept = []
@@ -66,6 +109,15 @@ def main():
         f'<figcaption>帧 {i+1:02d} · {html.escape(p.name)}</figcaption></figure>'
         for i, p in enumerate(kept)
     )
+    vid_html = ""
+    if vids[:3]:
+        vid_html = "<h2>真实录制视频</h2>" + "\n".join(
+            f'<p><video controls style="width:100%;max-width:640px;border-radius:8px">'
+            f'<source src="selected/{v.name}" type="video/webm">浏览器不支持内嵌视频，'
+            f'请直接打开 selected/{html.escape(v.name)}</video><br>'
+            f'<span style="font-size:12px;color:#666">{html.escape(v.name)}</span></p>'
+            for v in vids[:3]
+        )
     page = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -88,6 +140,7 @@ h2{{font-size:16px;font-weight:600;margin-top:2.2rem}}
 由 <code>scripts/day3_capture_visuals.sh</code> 补拍、<code>scripts/build_visual_gallery.py</code> 等间隔精选。
 非示意图、非生成图。同一批运行的日志见 <code>run_evidence.log</code>。</div>
 <div class="grid">{cards}</div>
+{vid_html}
 <h2>同批运行日志（证据）</h2>
 <pre>{html.escape(logtxt)}</pre>
 </body></html>"""
