@@ -1,0 +1,79 @@
+/workspace/source/geniesim_benchmark/src/geniesim_benchmark/scripts/check_inference.py:373: DeprecationWarning: connect() must be used as a context manager: with connect(...) as websocket: ...; alternatively, use websocket = connect(..., legacy=True) to connect directly
+  ws.send(_pack(payload))
+
+📦 Payload
+────────────────────────────────────────────────────────────────────────
+ℹ️  path : /workspace/source/geniesim_benchmark/src/geniesim_benchmark/scripts/corobot_payload.pkl
+ℹ️  keys : ['method', 'params']
+
+🔌 Connecting to ws://127.0.0.1:8999
+────────────────────────────────────────────────────────────────────────
+✅ connected to ws://127.0.0.1:8999
+
+════════════════════════════════════════════════════════════════════════
+🔄  Iteration 1 / 1
+════════════════════════════════════════════════════════════════════════
+
+📡 corobot response  146.5 ms
+────────────────────────────────────────────────────────────────────────
+ℹ️  keys: ['result', 'server_timing']
+ℹ️  result keys: ['left_arm', 'right_arm', 'left_effector', 'right_effector']
+
+📊 left_arm
+────────────────────────────────────────────────────────────────────────
+ℹ️  shape=(50, 7)  dtype=float64  samples=50  dims=7  kind='JOINT_ABS'  soft=[-3.50, +3.50]
+
+  idx         min         max        mean         std   flags
+  ───────────────────────────────────────────────────────────
+    0     +0.0012     +0.0141     +0.0071      0.0039   
+    1     +0.1024     +0.1090     +0.1059      0.0015   
+    2     +0.2069     +0.2132     +0.2103      0.0016   
+    3     +0.2718     +0.3023     +0.2878      0.0121   
+    4     +0.3848     +0.4063     +0.3961      0.0082   
+    5     +0.5018     +0.5174     +0.5093      0.0055   
+    6     +0.5512     +0.6119     +0.5822      0.0255   
+
+✅ left_arm: all 7 dims clean
+ℹ️  left_arm continuity: mean Δ=0.0012  max Δ=0.0112
+
+📊 right_arm
+────────────────────────────────────────────────────────────────────────
+ℹ️  shape=(50, 7)  dtype=float64  samples=50  dims=7  kind='JOINT_ABS'  soft=[-3.50, +3.50]
+
+  idx         min         max        mean         std   flags
+  ───────────────────────────────────────────────────────────
+    0     +0.6975     +0.7024     +0.6994      0.0010   
+    1     +0.8008     +0.8045     +0.8028      0.0011   
+    2     +0.8982     +0.9031     +0.9003      0.0010   
+    3     +1.0025     +1.0053     +1.0040      0.0006   
+    4     +1.0967     +1.1030     +1.0999      0.0010   
+    5     +1.1988     +1.2055     +1.2022      0.0023   
+    6     +1.2947     +1.3021     +1.2982      0.0016   
+
+✅ right_arm: all 7 dims clean
+ℹ️  right_arm continuity: mean Δ=0.0006  max Δ=0.0035
+
+📊 left_effector
+────────────────────────────────────────────────────────────────────────
+ℹ️  shape=(50, 1)  dtype=float64  samples=50  dims=1  kind='GRIPPER'  range-only (no bounds)
+
+  idx         min         max        mean         std   flags
+  ───────────────────────────────────────────────────────────
+    0     -0.7819     +0.0030     -0.4317      0.3642   
+
+✅ left_effector: all 1 dims clean
+
+📊 right_effector
+────────────────────────────────────────────────────────────────────────
+ℹ️  shape=(50, 1)  dtype=float64  samples=50  dims=1  kind='GRIPPER'  range-only (no bounds)
+
+  idx         min         max        mean         std   flags
+  ───────────────────────────────────────────────────────────
+    0     -0.7891     -0.7835     -0.7852      0.0010   
+
+✅ right_effector: all 1 dims clean
+ℹ️  result: 800 arrays scanned, sample shapes=[(), (), (), (), (), ()]
+
+════════════════════════════════════════════════════════════════════════
+✅ PASS — inference server reachable and response valid
+════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,6 @@
+/data/genie_sim/output/benchmark/table_task_1_g2_op/pick_block_color/hand_left.webm
+/data/genie_sim/output/benchmark/table_task_1_g2_op/pick_block_color/hand_right.webm
+/data/genie_sim/output/benchmark/table_task_1_g2_op/pick_block_color/head.webm
+/data/genie_sim/output/visuals_video/pick_block_color/hand_left.webm
+/data/genie_sim/output/visuals_video/pick_block_color/hand_right.webm
+/data/genie_sim/output/visuals_video/pick_block_color/head.webm

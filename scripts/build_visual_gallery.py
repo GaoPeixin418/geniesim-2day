@@ -57,31 +57,47 @@ def main():
             idx = [round(i * (len(allf) - 1) / (n - 1)) for i in range(n)] if n > 1 else [0]
             frames = [allf[i] for i in idx]
 
-    # 没有图片帧时，从真实录制的 .webm 抽时间线帧（本机 ffmpeg）
-    vids = sorted(p for p in (src / "videos").rglob("*") if p.suffix.lower() in VID_EXT)
-    if not frames and vids:
+    # 视频按文件名去重（平台会把 concat 结果同时留在 benchmark/ 与 visuals_video/）
+    seen = set()
+    vids = []
+    for p in sorted((src / "videos").rglob("*")):
+        if p.suffix.lower() in VID_EXT and p.name not in seen:
+            seen.add(p.name)
+            vids.append(p)
+
+    # 从每个相机视角抽 4 帧做时间线（真实渲染帧，不是生成图）
+    if vids:
         ff = ffmpeg_exe()
-        print(f"[=] 找到 {len(vids)} 段真实录制视频，ffmpeg={ff}")
+        print(f"[=] {len(vids)} 个不同相机视角，ffmpeg={ff}")
         if ff:
-            for v in vids[:3]:
-                stem = v.stem
-                out_pat = out / "selected" / f"{stem}_%02d.png"
+            for v in vids:
+                out_pat = out / "selected" / f"{v.stem}_%02d.png"
                 try:
                     subprocess.run([ff, "-y", "-i", str(v), "-vf",
-                                    "fps=1/10,scale=640:-1", str(out_pat)],
+                                    "fps=1/3,scale=640:-1", str(out_pat)],
                                    check=True, capture_output=True, timeout=180)
                 except (FileNotFoundError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
-                    print(f"[warn] ffmpeg 抽帧失败 ({e})；视频原件仍保留")
+                    print(f"[warn] ffmpeg 抽帧失败 {v.name} ({e})；视频原件仍保留")
         else:
             print("[warn] 无 ffmpeg，跳过抽帧；视频原件仍保留")
-        frames = sorted(p for p in (src / "selected").glob("*") if p.suffix.lower() in IMG_EXT)
-        frames += sorted(p for p in (out / "selected").glob("*_*.png"))
 
-    # 视频原件也放进输出目录，便于直接播放
-    for v in vids[:3]:
+    # 视频原件放进输出目录，便于直接播放
+    for v in vids:
         dst = out / "selected" / v.name
         if v.resolve() != dst.resolve():
             shutil.copy(v, dst)
+
+    # 统一从 selected/ 收集抽出的帧（含视频名前缀），等间隔精选 ≤12 张
+    extracted = sorted(p for p in (out / "selected").glob("*")
+                       if p.suffix.lower() in IMG_EXT and p.name.startswith(tuple(v.stem for v in vids)))
+    if extracted:
+        n = min(12, len(extracted))
+        idx = [round(i * (len(extracted) - 1) / (n - 1)) for i in range(n)] if n > 1 else [0]
+        frames = [extracted[i] for i in idx]
+    elif frames:
+        n = min(12, len(frames))
+        idx = [round(i * (len(frames) - 1) / (n - 1)) for i in range(n)] if n > 1 else [0]
+        frames = [frames[i] for i in idx]
 
     if not frames and not vids:
         print("[-] 没有任何真实帧或视频，画廊不生成（不用生成图冒充）")
@@ -110,13 +126,13 @@ def main():
         for i, p in enumerate(kept)
     )
     vid_html = ""
-    if vids[:3]:
-        vid_html = "<h2>真实录制视频</h2>" + "\n".join(
+    if vids:
+        vid_html = "<h2>真实录制视频（三个相机视角）</h2>" + "\n".join(
             f'<p><video controls style="width:100%;max-width:640px;border-radius:8px">'
             f'<source src="selected/{v.name}" type="video/webm">浏览器不支持内嵌视频，'
             f'请直接打开 selected/{html.escape(v.name)}</video><br>'
             f'<span style="font-size:12px;color:#666">{html.escape(v.name)}</span></p>'
-            for v in vids[:3]
+            for v in vids
         )
     page = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">

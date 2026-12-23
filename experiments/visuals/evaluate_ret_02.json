@@ -1,0 +1,740 @@
+{
+    "details": [
+        {
+            "task_type": "benchmark",
+            "task_uid": "8d19b60d-4277-4ec6-8f7a-b2b068c07f54",
+            "task_name": "table_task_1_g2_op",
+            "robot_type": "G2_omnipicker",
+            "result": {
+                "code": 0,
+                "step": 0,
+                "msg": "",
+                "progress": [
+                    {
+                        "progress": {},
+                        "class_name": "ActionList",
+                        "id": "0x7b4ab45929c0",
+                        "score_group": "checker:0x7b4ab45929c0",
+                        "goal_operator": "all",
+                        "goal_children": [
+                            "0x7b4ab4592990",
+                            "0x7b4ab5e426f0"
+                        ],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "ActionSetWaitAny",
+                        "id": "0x7b4ab4592990",
+                        "score_group": "checker:0x7b4ab4592990",
+                        "goal_operator": "any",
+                        "goal_children": [
+                            "0x7b4ab4592900",
+                            "0x7b4ab5e5ffb0"
+                        ],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {
+                            "SCORE": 1,
+                            "STATUS": "SUCCESS"
+                        },
+                        "class_name": "Follow",
+                        "id": "0x7b4ab4592900",
+                        "score_group": "any:0x7b4ab4592990:Follow",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "StepOut",
+                        "id": "0x7b4ab5e5ffb0",
+                        "score_group": "checker:0x7b4ab5e5ffb0",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "ActionSetWaitAny",
+                        "id": "0x7b4ab5e426f0",
+                        "score_group": "checker:0x7b4ab5e426f0",
+                        "goal_operator": "any",
+                        "goal_children": [
+                            "0x7b4b0272aed0",
+                            "0x7b4ab5d99df0"
+                        ],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "PickUpOnGripper",
+                        "id": "0x7b4b0272aed0",
+                        "score_group": "any:0x7b4ab5e426f0:PickUpOnGripper",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {
+                            "SCORE": 0
+                        },
+                        "class_name": "StepOut",
+                        "id": "0x7b4ab5d99df0",
+                        "score_group": "checker:0x7b4ab5d99df0",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": true
+                    }
+                ],
+                "score_schema_version": 2,
+                "score_layout": [
+                    "Follow",
+                    "PickUpOnGripper"
+                ],
+                "scores": {
+                    "STEPS": [
+                        {
+                            "step": 0,
+                            "name": "Follow",
+                            "score": 1.0
+                        },
+                        {
+                            "step": 1,
+                            "name": "PickUpOnGripper",
+                            "score": 0.0
+                        }
+                    ],
+                    "E2E": 0,
+                    "POLICY_BUDGET_STEPS": null,
+                    "POLICY_BUDGET_WEIGHTED": null,
+                    "POLICY_BUDGET_PROCESS": null,
+                    "POLICY_BUDGET_COMPLETION_BONUS": null,
+                    "POLICY_BUDGET_BONUS_ELIGIBLE": null
+                },
+                "weighted_scoring_metric": "POLICY_BUDGET_WEIGHTED",
+                "weighted_scoring": null,
+                "policy_budget_scoring": null
+            },
+            "start_time": "2026-12-23 10:53:02.529126+08:00",
+            "end_time": "2026-12-23 10:53:17.103056+08:00",
+            "duration": 11.497459888458252,
+            "model_type": "corobot",
+            "task_instruction": "Left arm picks up red block on the table",
+            "episode_coord": {
+                "instance_id": 3,
+                "file_idx": 0,
+                "episode_id": 0
+            },
+            "sub_task_name": "pick_block_color",
+            "instruction_mode": "full",
+            "policy_dispatch_count": 6
+        },
+        {
+            "task_type": "benchmark",
+            "task_uid": "6df0130d-3c0d-4b9f-97a4-19ad0c02230b",
+            "task_name": "table_task_1_g2_op",
+            "robot_type": "G2_omnipicker",
+            "result": {
+                "code": 0,
+                "step": 0,
+                "msg": "",
+                "progress": [
+                    {
+                        "progress": {},
+                        "class_name": "ActionList",
+                        "id": "0x7b4ab5f42fc0",
+                        "score_group": "checker:0x7b4ab5f42fc0",
+                        "goal_operator": "all",
+                        "goal_children": [
+                            "0x7b4ab4591e80",
+                            "0x7b4ab45921e0"
+                        ],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "ActionSetWaitAny",
+                        "id": "0x7b4ab4591e80",
+                        "score_group": "checker:0x7b4ab4591e80",
+                        "goal_operator": "any",
+                        "goal_children": [
+                            "0x7b4ab4591f40",
+                            "0x7b4ab45923f0"
+                        ],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {
+                            "SCORE": 1,
+                            "STATUS": "SUCCESS"
+                        },
+                        "class_name": "Follow",
+                        "id": "0x7b4ab4591f40",
+                        "score_group": "any:0x7b4ab4591e80:Follow",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "StepOut",
+                        "id": "0x7b4ab45923f0",
+                        "score_group": "checker:0x7b4ab45923f0",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "ActionSetWaitAny",
+                        "id": "0x7b4ab45921e0",
+                        "score_group": "checker:0x7b4ab45921e0",
+                        "goal_operator": "any",
+                        "goal_children": [
+                            "0x7b4ab4592450",
+                            "0x7b4ab45d0c20"
+                        ],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {
+                            "SCORE": 1,
+                            "STATUS": "SUCCESS"
+                        },
+                        "class_name": "PickUpOnGripper",
+                        "id": "0x7b4ab4592450",
+                        "score_group": "any:0x7b4ab45921e0:PickUpOnGripper",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "StepOut",
+                        "id": "0x7b4ab45d0c20",
+                        "score_group": "checker:0x7b4ab45d0c20",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": false
+                    }
+                ],
+                "score_schema_version": 2,
+                "score_layout": [
+                    "Follow",
+                    "PickUpOnGripper"
+                ],
+                "scores": {
+                    "STEPS": [
+                        {
+                            "step": 0,
+                            "name": "Follow",
+                            "score": 1.0
+                        },
+                        {
+                            "step": 1,
+                            "name": "PickUpOnGripper",
+                            "score": 1.0
+                        }
+                    ],
+                    "E2E": 1,
+                    "POLICY_BUDGET_STEPS": null,
+                    "POLICY_BUDGET_WEIGHTED": null,
+                    "POLICY_BUDGET_PROCESS": null,
+                    "POLICY_BUDGET_COMPLETION_BONUS": null,
+                    "POLICY_BUDGET_BONUS_ELIGIBLE": null
+                },
+                "weighted_scoring_metric": "POLICY_BUDGET_WEIGHTED",
+                "weighted_scoring": null,
+                "policy_budget_scoring": null
+            },
+            "start_time": "2026-12-23 10:53:17.876082+08:00",
+            "end_time": "2026-12-23 10:53:24.735770+08:00",
+            "duration": 5.709246635437012,
+            "model_type": "corobot",
+            "task_instruction": "Right arm picks up yellow block on the table",
+            "episode_coord": {
+                "instance_id": 3,
+                "file_idx": 0,
+                "episode_id": 1
+            },
+            "sub_task_name": "pick_block_color",
+            "instruction_mode": "full",
+            "policy_dispatch_count": 3
+        },
+        {
+            "task_type": "benchmark",
+            "task_uid": "b1025322-12ad-4626-996c-d745d25f6350",
+            "task_name": "table_task_1_g2_op",
+            "robot_type": "G2_omnipicker",
+            "result": {
+                "code": 0,
+                "step": 0,
+                "msg": "",
+                "progress": [
+                    {
+                        "progress": {},
+                        "class_name": "ActionList",
+                        "id": "0x7b4ab45dfc50",
+                        "score_group": "checker:0x7b4ab45dfc50",
+                        "goal_operator": "all",
+                        "goal_children": [
+                            "0x7b4ab45b93d0",
+                            "0x7b4ab45b9160"
+                        ],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "ActionSetWaitAny",
+                        "id": "0x7b4ab45b93d0",
+                        "score_group": "checker:0x7b4ab45b93d0",
+                        "goal_operator": "any",
+                        "goal_children": [
+                            "0x7b4ab45b8ce0",
+                            "0x7b4ab45b8da0"
+                        ],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {
+                            "SCORE": 1,
+                            "STATUS": "SUCCESS"
+                        },
+                        "class_name": "Follow",
+                        "id": "0x7b4ab45b8ce0",
+                        "score_group": "any:0x7b4ab45b93d0:Follow",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "StepOut",
+                        "id": "0x7b4ab45b8da0",
+                        "score_group": "checker:0x7b4ab45b8da0",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "ActionSetWaitAny",
+                        "id": "0x7b4ab45b9160",
+                        "score_group": "checker:0x7b4ab45b9160",
+                        "goal_operator": "any",
+                        "goal_children": [
+                            "0x7b4ab45b84a0",
+                            "0x7b4ab45b8350"
+                        ],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {
+                            "SCORE": 1,
+                            "STATUS": "SUCCESS"
+                        },
+                        "class_name": "PickUpOnGripper",
+                        "id": "0x7b4ab45b84a0",
+                        "score_group": "any:0x7b4ab45b9160:PickUpOnGripper",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "StepOut",
+                        "id": "0x7b4ab45b8350",
+                        "score_group": "checker:0x7b4ab45b8350",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": false
+                    }
+                ],
+                "score_schema_version": 2,
+                "score_layout": [
+                    "Follow",
+                    "PickUpOnGripper"
+                ],
+                "scores": {
+                    "STEPS": [
+                        {
+                            "step": 0,
+                            "name": "Follow",
+                            "score": 1.0
+                        },
+                        {
+                            "step": 1,
+                            "name": "PickUpOnGripper",
+                            "score": 1.0
+                        }
+                    ],
+                    "E2E": 1,
+                    "POLICY_BUDGET_STEPS": null,
+                    "POLICY_BUDGET_WEIGHTED": null,
+                    "POLICY_BUDGET_PROCESS": null,
+                    "POLICY_BUDGET_COMPLETION_BONUS": null,
+                    "POLICY_BUDGET_BONUS_ELIGIBLE": null
+                },
+                "weighted_scoring_metric": "POLICY_BUDGET_WEIGHTED",
+                "weighted_scoring": null,
+                "policy_budget_scoring": null
+            },
+            "start_time": "2026-12-23 10:53:25.140471+08:00",
+            "end_time": "2026-12-23 10:53:31.727995+08:00",
+            "duration": 5.3371031284332275,
+            "model_type": "corobot",
+            "task_instruction": "Left arm picks up blue block on the table",
+            "episode_coord": {
+                "instance_id": 3,
+                "file_idx": 0,
+                "episode_id": 2
+            },
+            "sub_task_name": "pick_block_color",
+            "instruction_mode": "full",
+            "policy_dispatch_count": 3
+        },
+        {
+            "task_type": "benchmark",
+            "task_uid": "6bbb3f16-ff2d-406f-8f22-ce1c776a36d6",
+            "task_name": "table_task_1_g2_op",
+            "robot_type": "G2_omnipicker",
+            "result": {
+                "code": 0,
+                "step": 0,
+                "msg": "",
+                "progress": [
+                    {
+                        "progress": {},
+                        "class_name": "ActionList",
+                        "id": "0x7b4ab45b88c0",
+                        "score_group": "checker:0x7b4ab45b88c0",
+                        "goal_operator": "all",
+                        "goal_children": [
+                            "0x7b4ab45b8320",
+                            "0x7b4ab4614a40"
+                        ],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "ActionSetWaitAny",
+                        "id": "0x7b4ab45b8320",
+                        "score_group": "checker:0x7b4ab45b8320",
+                        "goal_operator": "any",
+                        "goal_children": [
+                            "0x7b4ab45b8a10",
+                            "0x7b4ab5e418b0"
+                        ],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {
+                            "SCORE": 1,
+                            "STATUS": "SUCCESS"
+                        },
+                        "class_name": "Follow",
+                        "id": "0x7b4ab45b8a10",
+                        "score_group": "any:0x7b4ab45b8320:Follow",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "StepOut",
+                        "id": "0x7b4ab5e418b0",
+                        "score_group": "checker:0x7b4ab5e418b0",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "ActionSetWaitAny",
+                        "id": "0x7b4ab4614a40",
+                        "score_group": "checker:0x7b4ab4614a40",
+                        "goal_operator": "any",
+                        "goal_children": [
+                            "0x7b4ab4626f90",
+                            "0x7b4ab4626ed0"
+                        ],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {
+                            "SCORE": 1,
+                            "STATUS": "SUCCESS"
+                        },
+                        "class_name": "PickUpOnGripper",
+                        "id": "0x7b4ab4626f90",
+                        "score_group": "any:0x7b4ab4614a40:PickUpOnGripper",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "StepOut",
+                        "id": "0x7b4ab4626ed0",
+                        "score_group": "checker:0x7b4ab4626ed0",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": false
+                    }
+                ],
+                "score_schema_version": 2,
+                "score_layout": [
+                    "Follow",
+                    "PickUpOnGripper"
+                ],
+                "scores": {
+                    "STEPS": [
+                        {
+                            "step": 0,
+                            "name": "Follow",
+                            "score": 1.0
+                        },
+                        {
+                            "step": 1,
+                            "name": "PickUpOnGripper",
+                            "score": 1.0
+                        }
+                    ],
+                    "E2E": 1,
+                    "POLICY_BUDGET_STEPS": null,
+                    "POLICY_BUDGET_WEIGHTED": null,
+                    "POLICY_BUDGET_PROCESS": null,
+                    "POLICY_BUDGET_COMPLETION_BONUS": null,
+                    "POLICY_BUDGET_BONUS_ELIGIBLE": null
+                },
+                "weighted_scoring_metric": "POLICY_BUDGET_WEIGHTED",
+                "weighted_scoring": null,
+                "policy_budget_scoring": null
+            },
+            "start_time": "2026-12-23 10:53:32.185846+08:00",
+            "end_time": "2026-12-23 10:53:40.129215+08:00",
+            "duration": 6.796658754348755,
+            "model_type": "corobot",
+            "task_instruction": "Right arm picks up green block on the table",
+            "episode_coord": {
+                "instance_id": 3,
+                "file_idx": 0,
+                "episode_id": 3
+            },
+            "sub_task_name": "pick_block_color",
+            "instruction_mode": "full",
+            "policy_dispatch_count": 3
+        },
+        {
+            "task_type": "benchmark",
+            "task_uid": "db7a1549-c719-4393-b861-3030b46a95e1",
+            "task_name": "table_task_1_g2_op",
+            "robot_type": "G2_omnipicker",
+            "result": {
+                "code": 0,
+                "step": 0,
+                "msg": "",
+                "progress": [
+                    {
+                        "progress": {},
+                        "class_name": "ActionList",
+                        "id": "0x7b4ab45b9280",
+                        "score_group": "checker:0x7b4ab45b9280",
+                        "goal_operator": "all",
+                        "goal_children": [
+                            "0x7b4ab45b9550",
+                            "0x7b4ab45b87d0"
+                        ],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "ActionSetWaitAny",
+                        "id": "0x7b4ab45b9550",
+                        "score_group": "checker:0x7b4ab45b9550",
+                        "goal_operator": "any",
+                        "goal_children": [
+                            "0x7b4ab45b95e0",
+                            "0x7b4ab45b9580"
+                        ],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {
+                            "SCORE": 1,
+                            "STATUS": "SUCCESS"
+                        },
+                        "class_name": "Follow",
+                        "id": "0x7b4ab45b95e0",
+                        "score_group": "any:0x7b4ab45b9550:Follow",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "StepOut",
+                        "id": "0x7b4ab45b9580",
+                        "score_group": "checker:0x7b4ab45b9580",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "ActionSetWaitAny",
+                        "id": "0x7b4ab45b87d0",
+                        "score_group": "checker:0x7b4ab45b87d0",
+                        "goal_operator": "any",
+                        "goal_children": [
+                            "0x7b4ab45b8920",
+                            "0x7b4ab45b9700"
+                        ],
+                        "goal_finished": true
+                    },
+                    {
+                        "progress": {},
+                        "class_name": "PickUpOnGripper",
+                        "id": "0x7b4ab45b8920",
+                        "score_group": "any:0x7b4ab45b87d0:PickUpOnGripper",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": false
+                    },
+                    {
+                        "progress": {
+                            "SCORE": 0
+                        },
+                        "class_name": "StepOut",
+                        "id": "0x7b4ab45b9700",
+                        "score_group": "checker:0x7b4ab45b9700",
+                        "goal_operator": "leaf",
+                        "goal_children": [],
+                        "goal_finished": true
+                    }
+                ],
+                "score_schema_version": 2,
+                "score_layout": [
+                    "Follow",
+                    "PickUpOnGripper"
+                ],
+                "scores": {
+                    "STEPS": [
+                        {
+                            "step": 0,
+                            "name": "Follow",
+                            "score": 1.0
+                        },
+                        {
+                            "step": 1,
+                            "name": "PickUpOnGripper",
+                            "score": 0.0
+                        }
+                    ],
+                    "E2E": 0,
+                    "POLICY_BUDGET_STEPS": null,
+                    "POLICY_BUDGET_WEIGHTED": null,
+                    "POLICY_BUDGET_PROCESS": null,
+                    "POLICY_BUDGET_COMPLETION_BONUS": null,
+                    "POLICY_BUDGET_BONUS_ELIGIBLE": null
+                },
+                "weighted_scoring_metric": "POLICY_BUDGET_WEIGHTED",
+                "weighted_scoring": null,
+                "policy_budget_scoring": null
+            },
+            "start_time": "2026-12-23 10:53:40.556330+08:00",
+            "end_time": "2026-12-23 10:53:53.878777+08:00",
+            "duration": 12.132281303405762,
+            "model_type": "corobot",
+            "task_instruction": "Left arm picks up purple block on the table",
+            "episode_coord": {
+                "instance_id": 3,
+                "file_idx": 0,
+                "episode_id": 4
+            },
+            "sub_task_name": "pick_block_color",
+            "instruction_mode": "full",
+            "policy_dispatch_count": 6
+        }
+    ],
+    "statistics": {
+        "scores": {
+            "Left arm picks up red block on the table": [
+                1.0,
+                0.0
+            ],
+            "Right arm picks up yellow block on the table": [
+                1.0,
+                1.0
+            ],
+            "Left arm picks up blue block on the table": [
+                1.0,
+                1.0
+            ],
+            "Right arm picks up green block on the table": [
+                1.0,
+                1.0
+            ],
+            "Left arm picks up purple block on the table": [
+                1.0,
+                0.0
+            ]
+        },
+        "average": 0.8,
+        "weighted_step_scores": [
+            {
+                "step": 0,
+                "name": "Follow",
+                "score": 1.0
+            },
+            {
+                "step": 1,
+                "name": "PickUpOnGripper",
+                "score": 0.6
+            }
+        ],
+        "average_e2e": 0.6,
+        "policy_dispatch_count": 21,
+        "average_policy_dispatch_count": 4.2,
+        "policy_dispatch_episodes": 5,
+        "episode_counts": {
+            "attempted": 5,
+            "completed": 3,
+            "failed": 2,
+            "invalid": 0
+        },
+        "run_complete": true,
+        "timecost": 41.47274971008301,
+        "task_counts": {
+            "Left arm picks up red block on the table": 1,
+            "Right arm picks up yellow block on the table": 1,
+            "Left arm picks up blue block on the table": 1,
+            "Right arm picks up green block on the table": 1,
+            "Left arm picks up purple block on the table": 1
+        },
+        "policy_budget_episodes": 0,
+        "policy_budget_weighted": null,
+        "policy_budget_process": null,
+        "policy_budget_completion_bonus": null,
+        "policy_budget_completion_rate": null,
+        "policy_budget_by_instruction": {
+            "Left arm picks up red block on the table": null,
+            "Right arm picks up yellow block on the table": null,
+            "Left arm picks up blue block on the table": null,
+            "Right arm picks up green block on the table": null,
+            "Left arm picks up purple block on the table": null
+        },
+        "weighted_scoring_metric": "POLICY_BUDGET_WEIGHTED",
+        "weighted_scoring": null,
+        "policy_budget_scoring": null
+    },
+    "checkpoint": {
+        "planned": 5,
+        "committed": 5,
+        "skipped": 0,
+        "remaining": 0,
+        "finished": true
+    }
+}

@@ -1,0 +1,54 @@
+===== run.log (tail) =====
+
+2026-12-23 02:53:52,808,808 INFO     [logger.py:79] Sending payload to server, size=289005 bytes, robot_type=g2a_sim, ee_type=zhiyuan_gripper_omnipicker
+[Physics Callback] 50.55 Hz
+2026-12-23 02:53:53,646,646 INFO     [logger.py:79] Action [StepOut] evt: 3
+2026-12-23 02:53:53,646,646 INFO     [logger.py:79] Action [PickUpOnGripper] left_gripper, obj: benchmark_building_blocks_434f2d0a, matched: None by None, evt: 4
+2026-12-23 02:53:53,646,646 WARNING  [logger.py:79] [PickUpOnGripper] Cancelled without success: obj='benchmark_building_blocks_434f2d0a' gripper='left_gripper' ref='/genie/gripper_l_center_link' initial_z=0.7499 z=0.7499 z_diff=0.0000 (need > 0.02) distance=0.1755 (need < 0.2)
+2026-12-23 02:53:53,646,646 INFO     [logger.py:79] [gripper-cmd] step=270 cmd=[0.0, 0.785]
+2026-12-23 02:53:53,679,679 INFO     [logger.py:79] [gripper-obs] step=270 actual=[0.0, 0.785]
+2026-12-23 02:53:53,681,681 INFO     [logger.py:79] STEP 270
+2026-12-23 02:53:53,682,682 INFO     [logger.py:79] CoRobotPolicy: calling model infer
+2026-12-23 02:53:53,682,682 INFO     [logger.py:79] 
+Instruction: Left arm picks up purple block on the table
+
+2026-12-23 02:53:53,710,710 INFO     [logger.py:79] Sending payload to server, size=289239 bytes, robot_type=g2a_sim, ee_type=zhiyuan_gripper_omnipicker
+[Physics Callback] 54.97 Hz
+2026-12-23 02:53:53,879,879 INFO     [logger.py:79] Evaluation result file generated at /workspace/output/benchmark/table_task_1_g2_op/pick_block_color/evaluate_ret_02.json
+2026-12-23 02:53:53,915,915 INFO     [logger.py:79] Stop recording (local)
+2026-12-23 02:53:54,296,296 INFO     [logger.py:79] [local_recorder] saved /workspace/output/benchmark/table_task_1_g2_op/pick_block_color/recording_0004_20261223_025340_550093_a8f699e6/instructions_raw.json
+2026-12-23 02:53:54,297,297 INFO     [logger.py:79] [local_recorder] stopped episode 4 → /workspace/output/benchmark/table_task_1_g2_op/pick_block_color/recording_0004_20261223_025340_550093_a8f699e6 (513 frames across 3 cameras, duration=13.36s)
+2026-12-23 02:53:54,305,305 INFO     [logger.py:79] Evaluation result file generated at /workspace/output/benchmark/table_task_1_g2_op/pick_block_color/evaluate_ret_02.json
+[Physics Callback] 36.58 Hz
+Shutting down...
+2026-12-23 02:53:55,102,102 INFO     [logger.py:79] Shutting down ROS2...
+2026-12-23 02:53:55,142,142 INFO     [logger.py:79] robot_interface destroyed
+[103.400s] Simulation App Shutting Down
+
+===== check_inference.log (tail) =====
+
+📊 left_effector
+────────────────────────────────────────────────────────────────────────
+ℹ️  shape=(50, 1)  dtype=float64  samples=50  dims=1  kind='GRIPPER'  range-only (no bounds)
+
+  idx         min         max        mean         std   flags
+  ───────────────────────────────────────────────────────────
+    0     -0.7819     +0.0030     -0.4317      0.3642   
+
+✅ left_effector: all 1 dims clean
+
+📊 right_effector
+────────────────────────────────────────────────────────────────────────
+ℹ️  shape=(50, 1)  dtype=float64  samples=50  dims=1  kind='GRIPPER'  range-only (no bounds)
+
+  idx         min         max        mean         std   flags
+  ───────────────────────────────────────────────────────────
+    0     -0.7891     -0.7835     -0.7852      0.0010   
+
+✅ right_effector: all 1 dims clean
+ℹ️  result: 800 arrays scanned, sample shapes=[(), (), (), (), (), ()]
+
+════════════════════════════════════════════════════════════════════════
+✅ PASS — inference server reachable and response valid
+════════════════════════════════════════════════════════════════════════
+
