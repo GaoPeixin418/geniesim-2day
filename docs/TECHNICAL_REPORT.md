@@ -255,11 +255,16 @@ v3.6 栈跑起来」的真实工程问题，对实习岗位是直接能力证明
   （见 `ablation.csv` / `ablation.md`）。原始 JSON 还额外提供了按指令变体的左右臂拆分，
   支撑 §6 的第 4 条结论。
 - **未跑完的维度**：backgen 无结果，消融表为 4/5 维，结论不受影响但不声称「五维完整」。
-- **视觉证据缺口（重要）**：Day1/Day2 全部评测用 `--benchmark.record=false` + `--app.headless=true`
-  （省时间与显存的取舍），因此**本项目当前没有任何真实渲染画面**：本地、`/data` 日志、
-  `evaluate_ret_*.json` 均无图像字段。所有图表都是对评测数据的可视化，不是运行截图。
-  **不得用生成图或示意图冒充真实运行记录**。补齐方式见 §9 补拍流程，产物放入
-  `experiments/visuals/`（精选帧 + `gallery.html` + 同批日志），并在面试中与日志一并展示。
+- **视觉证据（2026-12-23 已补齐）**：Day1/Day2 全部评测用 `--benchmark.record=false` +
+  `--app.headless=true`（省时间与显存的取舍），当时没有真实渲染画面；所有图表都是对评测
+  数据的可视化，不是运行截图。**不得用生成图或示意图冒充真实运行记录**。
+  2026-12-23 补拍后已拿到真实画面：`experiments/visuals/` 下三段相机录制
+  （`head` / `hand_left` / `hand_right`，`.webm`）、12 张时间线抽帧、`gallery.html`，
+  以及同批 `run.log` / `check_inference.log` / `evaluate_ret_02.json` 作为证据链。
+  补拍关键坑见 PITFALLS **P1-6**（`benchmark.record` 是遗留标志，真开关是 `app.record_video`；
+  产物是 `output/recording_data` 下的 `.webm`，不是 `output/benchmark` 下的 png/mp4）。
+  录制来自 `app.record_video=true` 的独立短评测，与 §5 的评分结果**不是同一次运行**，
+  因此只作为「环境真实跑起来」的视觉证据，不承担分数佐证。
 
 ---
 

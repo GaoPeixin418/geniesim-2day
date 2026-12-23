@@ -109,10 +109,11 @@ python scripts/analyze_results.py --roots /path/to/output/benchmark/if /path/to/
 | `docs/PITFALLS.md` | 18 条踩坑记录，按「现象 → 排查 → 真凶 → 可复用规律」，含错误结论的更正 |
 | `scripts/day3_capture_visuals.sh` + `build_visual_gallery.py` | **补拍真实运行画面**：`--benchmark.record=true` 跑 1 episode，精选 ≤12 张真实渲染帧 + 同批日志，生成 `experiments/visuals/gallery.html` |
 
-> **视觉证据缺口（如实标注）**：Day1/Day2 全部评测用 `--benchmark.record=false` + headless，
-> 因此当前交付物**只有数据图表、没有真实运行截图**。这是当时省时间/显存的取舍，
-> 不用生成图或示意图冒充。开机后按 `docs/TECHNICAL_REPORT.md` §9 的补拍流程三步即可拿到真实帧。
-> 所有数字与结论均来自评测数据本身，不依赖画面。
+> **视觉证据（2026-12-23 已补齐）**：Day1/Day2 评测用 `--benchmark.record=false`，当时无画面；
+> 12-23 用 `--app.record_video=true` 补拍，已拿到真实运行录制 —— `experiments/visuals/gallery.html`
+> 含三个相机视角视频（head / hand_left / hand_right）与 12 张时间线抽帧，附同批运行日志。
+> 关键坑见 PITFALLS P1-6（`benchmark.record` 是遗留标志，产物是 `output/recording_data` 下的 .webm）。
+> 录制与 §5 评分结果不是同一次运行，只作「环境真实跑起来」的视觉证据。
 
 ## 目录结构
 
